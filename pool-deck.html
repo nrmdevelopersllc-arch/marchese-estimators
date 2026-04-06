@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pool Deck Estimator | Marchese Concrete Couture</title>
+    <meta name="description" content="Get an instant pool deck estimate in 60 seconds. Veteran Owned & Operated. Serving Northeast Ohio.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold:#d4a44a; --gold-dark:#b8872e; --navy:#1a2332; --navy-light:#243044; --charcoal:#2c2c2c; --white:#fff; --light-gray:#f4f6f8; --green:#22c55e; --green-dark:#16a34a; --red:#e74c3c; --blue:#3b82f6; --radius:12px; }
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Inter',-apple-system,sans-serif;background:var(--light-gray);min-height:100vh;color:var(--charcoal)}
+        .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 60%,#2a3a52 100%);color:var(--white);padding:44px 20px 36px;text-align:center}
+        .hero-badge{display:inline-block;background:rgba(212,164,74,.15);border:1px solid rgba(212,164,74,.3);color:var(--gold);font-size:.7em;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:5px 16px;border-radius:20px;margin-bottom:14px}
+        .hero h1{font-family:'Montserrat',sans-serif;font-size:clamp(1.6em,5vw,2.6em);font-weight:900;line-height:1.15;margin-bottom:10px}
+        .hero h1 span{color:var(--gold)}
+        .hero p{font-size:1em;opacity:.8;max-width:500px;margin:0 auto 16px;line-height:1.5}
+        .hero-trust{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;font-size:.85em;opacity:.7}
+        .hero-trust span::before{content:"\2713 ";color:var(--gold);font-weight:700}
+        .progress-wrap{background:var(--white);padding:16px 20px;border-bottom:1px solid #e0e0e0;position:sticky;top:0;z-index:100}
+        .progress-bar{height:6px;background:#e0e0e0;border-radius:3px;overflow:hidden;margin-bottom:8px}
+        .progress-fill{height:100%;background:linear-gradient(90deg,var(--gold-dark),var(--gold));border-radius:3px;transition:width .4s ease}
+        .progress-label{font-size:.8em;color:#888;text-align:center}
+        .container{max-width:640px;margin:0 auto;padding:24px 16px 40px}
+        .step{display:none}.step.active{display:block;animation:fadeIn .3s ease}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+        .step h2{font-family:'Montserrat',sans-serif;font-size:1.4em;font-weight:800;margin-bottom:6px;color:var(--navy)}
+        .step p.sub{color:#666;margin-bottom:20px;font-size:.95em}
+        .option-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+        .option-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:24px}
+        .option-card{background:var(--white);border:2px solid #e0e0e0;border-radius:var(--radius);padding:18px 14px;text-align:center;cursor:pointer;transition:all .2s}
+        .option-card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08)}
+        .option-card.selected{border-color:var(--gold);background:rgba(212,164,74,.06);box-shadow:0 0 0 3px rgba(212,164,74,.15)}
+        .option-card .icon{font-size:2em;margin-bottom:8px}.option-card .label{font-weight:700;font-size:.9em;color:var(--navy)}.option-card .desc{font-size:.78em;color:#888;margin-top:4px}
+        .option-full{grid-column:1/-1}
+        .input-group{margin-bottom:16px}
+        .input-group label{display:block;font-weight:600;margin-bottom:6px;color:var(--navy);font-size:.95em}
+        .input-group input,.input-group select,.input-group textarea{width:100%;padding:14px 16px;border:2px solid #e0e0e0;border-radius:var(--radius);font-size:1em;font-family:inherit;transition:border-color .2s}
+        .input-group input:focus,.input-group select:focus,.input-group textarea:focus{outline:none;border-color:var(--gold)}
+        .input-group .required::after{content:" *";color:var(--red)}
+        .mode-toggle{display:flex;gap:8px;margin-bottom:16px}
+        .mode-btn{flex:1;padding:12px;background:var(--white);border:2px solid #e0e0e0;border-radius:var(--radius);font-size:.9em;font-weight:600;cursor:pointer;transition:all .2s;font-family:inherit;text-align:center;color:#666}
+        .mode-btn.active{border-color:var(--gold);background:rgba(212,164,74,.06);color:var(--gold-dark)}
+        .sqft-input-wrap{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+        .sqft-input-wrap input{flex:1;padding:16px;border:2px solid #e0e0e0;border-radius:var(--radius);font-size:1.3em;font-weight:700;text-align:center;color:var(--navy)}
+        .sqft-input-wrap input:focus{border-color:var(--gold);outline:none}
+        .sqft-input-wrap .unit{font-weight:700;color:#666;white-space:nowrap}
+        .dim-inputs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+        .dim-inputs input{padding:16px;border:2px solid #e0e0e0;border-radius:var(--radius);font-size:1.1em;font-weight:700;text-align:center;color:var(--navy)}
+        .dim-inputs input:focus{border-color:var(--gold);outline:none}
+        .helper-box{background:rgba(212,164,74,.08);border:1px solid rgba(212,164,74,.2);border-radius:var(--radius);padding:14px;margin-bottom:20px}
+        .helper-box p{font-size:.85em;color:#555;line-height:1.5}
+        .sqft-live{text-align:center;font-size:.95em;color:var(--navy);font-weight:600;margin-bottom:16px}
+        .sqft-live .highlight{color:var(--gold-dark);font-size:1.2em}
+        .check-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:20px}
+        .check-item{display:flex;align-items:center;gap:12px;background:var(--white);border:2px solid #e0e0e0;border-radius:var(--radius);padding:14px 16px;cursor:pointer;transition:all .2s}
+        .check-item:hover{border-color:var(--gold)}.check-item.checked{border-color:var(--gold);background:rgba(212,164,74,.06)}
+        .check-item .checkbox{width:22px;height:22px;border:2px solid #ccc;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
+        .check-item.checked .checkbox{background:var(--gold);border-color:var(--gold);color:white}
+        .check-item .text{font-weight:600;font-size:.95em}.check-item .text .price{font-weight:400;color:#888;font-size:.88em}
+        .btn-row{display:flex;gap:12px;margin-top:24px}
+        .btn{flex:1;padding:16px;border:none;border-radius:var(--radius);font-size:1em;font-weight:700;cursor:pointer;transition:all .2s;font-family:inherit}
+        .btn-back{background:#e8e8e8;color:#555}
+        .btn-next{background:linear-gradient(135deg,var(--gold-dark),var(--gold));color:var(--white);box-shadow:0 4px 14px rgba(212,164,74,.3)}
+        .btn-next:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(212,164,74,.4)}
+        .btn-next:disabled{opacity:.5;cursor:not-allowed;transform:none}
+        .btn-green{background:linear-gradient(135deg,var(--green-dark),var(--green));color:var(--white)}
+        .btn-blue{background:linear-gradient(135deg,#2563eb,var(--blue));color:var(--white)}
+        .result-card{background:var(--white);border-radius:16px;padding:32px 24px;box-shadow:0 4px 24px rgba(0,0,0,.08);text-align:center}
+        .success-screen{text-align:center;padding:20px 0}
+        .success-screen .checkmark{width:80px;height:80px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:2.5em;color:white}
+        .success-screen h2{font-family:'Montserrat',sans-serif;color:var(--navy);margin-bottom:10px}
+        .success-screen p{color:#666;line-height:1.6}
+        .price-label{font-size:.85em;color:#888;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+        .price{font-family:'Montserrat',sans-serif;font-size:2.4em;font-weight:900;color:var(--navy);margin-bottom:4px}
+        .price-note{font-size:.85em;color:#888;margin-bottom:24px}
+        .breakdown{text-align:left;border-top:1px solid #eee;padding-top:18px;margin-top:8px}
+        .breakdown .row{display:flex;justify-content:space-between;padding:8px 0;font-size:.9em}
+        .breakdown .row .label{color:#666}.breakdown .row .value{font-weight:600;color:var(--navy)}
+        .breakdown .row.total{border-top:2px solid var(--gold);padding-top:14px;margin-top:8px;font-size:1.05em}
+        .breakdown .row.total .label{color:var(--navy);font-weight:700}
+        .breakdown .row.total .value{color:var(--gold-dark);font-weight:800;font-size:1.1em}
+        .divider{height:1px;background:#eee;margin:20px 0}
+        .action-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:24px 0;text-align:left}
+        .action-card{background:var(--white);border:2px solid #e0e0e0;border-radius:var(--radius);padding:20px;transition:all .2s}
+        .action-card:hover{border-color:var(--gold)}
+        .action-card .ac-icon{font-size:1.8em;margin-bottom:8px}
+        .action-card h3{font-family:'Montserrat',sans-serif;font-size:1em;color:var(--navy);margin-bottom:4px}
+        .action-card p{font-size:.85em;color:#888;margin-bottom:12px;line-height:1.4}
+        .vapi-banner{background:linear-gradient(135deg,var(--navy),var(--navy-light));color:white;border-radius:var(--radius);padding:20px;margin:20px 0;text-align:center}
+        .vapi-banner h3{font-family:'Montserrat',sans-serif;margin-bottom:6px}
+        .vapi-banner p{font-size:.85em;opacity:.8;margin-bottom:0}
+        .consent-box{background:#f9fafb;border:1px solid #e0e0e0;border-radius:var(--radius);padding:14px;margin:16px 0}
+        .consent-box label{display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:.82em;color:#555;line-height:1.5}
+        .consent-box input[type=checkbox]{width:18px;height:18px;margin-top:2px;flex-shrink:0;accent-color:var(--gold)}
+        @media(max-width:500px){.option-grid,.option-grid-3{grid-template-columns:1fr}.hero{padding:32px 16px 28px}.dim-inputs{grid-template-columns:1fr}}
+    </style>
+</head>
+<body>
+<div class="hero">
+    <div class="hero-badge">Free Instant Estimate</div>
+    <h1>Pool Deck <span>Estimator</span></h1>
+    <p>Marchese Concrete Couture — Veteran Owned & Operated</p>
+    <p>Answer a few questions and get a personalized estimate in under 60 seconds.</p>
+    <div class="hero-trust"><span>Licensed & Insured</span><span>Veteran Owned</span><span>NE Ohio</span></div>
+</div>
+<div class="progress-wrap" id="progressWrap">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:16%"></div></div>
+    <div class="progress-label" id="progressLabel">Step 1 of 6</div>
+</div>
+<div class="container">
+
+    <!-- STEP 1: Finish -->
+    <div class="step active" id="step1">
+        <h2>What finish do you want?</h2>
+        <p class="sub">Choose the look for your pool deck.</p>
+        <div class="option-grid">
+            <div class="option-card" onclick="pick(1,'finish','broom',this)"><div class="icon">🧹</div><div class="label">Broom Finish</div><div class="desc">Classic, slip-resistant</div></div>
+            <div class="option-card" onclick="pick(1,'finish','exposed',this)"><div class="icon">💎</div><div class="label">Exposed Aggregate</div><div class="desc">Textured stone look</div></div>
+            <div class="option-card" onclick="pick(1,'finish','stamped',this)"><div class="icon">🎨</div><div class="label">Stamped / Decorative</div><div class="desc">Custom patterns & color</div></div>
+            <div class="option-card" onclick="pick(1,'finish','overlay',this)"><div class="icon">✨</div><div class="label">Cool Deck Overlay</div><div class="desc">Heat-resistant coating</div></div>
+        </div>
+    </div>
+
+    <!-- STEP 2: Sqft -->
+    <div class="step" id="step2">
+        <h2>How big is your pool deck?</h2>
+        <p class="sub">Enter the deck area — not the pool itself.</p>
+        <div class="mode-toggle">
+            <button class="mode-btn active" id="modeDirectBtn" onclick="setMode('direct')">📐 Enter Square Feet</button>
+            <button class="mode-btn" id="modeDimBtn" onclick="setMode('dimensions')">📏 Enter L × W</button>
+        </div>
+        <div id="directMode">
+            <div class="sqft-input-wrap">
+                <input type="number" id="directSqft" min="1" placeholder="600" oninput="onSqftChange()">
+                <div class="unit">square feet</div>
+            </div>
+        </div>
+        <div id="dimMode" style="display:none">
+            <div class="dim-inputs">
+                <input type="number" id="dimLength" min="1" placeholder="Length (ft)" oninput="onDimChange()">
+                <input type="number" id="dimWidth" min="1" placeholder="Width (ft)" oninput="onDimChange()">
+            </div>
+        </div>
+        <div class="sqft-live" id="sqftLive"></div>
+        <div class="helper-box"><p><strong>Quick reference:</strong> A typical residential pool deck is 500–1,200 sq ft. Just the area around the pool — not the pool water surface itself.</p></div>
+        <div class="btn-row">
+            <button class="btn btn-back" onclick="goBack(2)">Back</button>
+            <button class="btn btn-next" id="btn2" onclick="goNext(2)" disabled>Continue</button>
+        </div>
+    </div>
+
+    <!-- STEP 3: Work Type -->
+    <div class="step" id="step3">
+        <h2>New install or replace?</h2>
+        <p class="sub">Removing existing concrete adds to the project cost.</p>
+        <div class="option-grid">
+            <div class="option-card" onclick="pick(3,'workType','new',this)"><div class="icon">🆕</div><div class="label">New Installation</div><div class="desc">Pouring on prepared ground</div></div>
+            <div class="option-card" onclick="pick(3,'workType','replace',this)"><div class="icon">🔄</div><div class="label">Remove & Replace</div><div class="desc">Demo old + pour new (+$3.50/sqft)</div></div>
+        </div>
+    </div>
+
+    <!-- STEP 4: Add-Ons -->
+    <div class="step" id="step4">
+        <h2>Add-ons & options</h2>
+        <p class="sub">Customize your pool deck. All optional.</p>
+        <div class="check-grid">
+            <div class="check-item" data-addon="coping" onclick="toggleAddon(this)"><div class="checkbox"></div><div class="text">Pool Coping (border stones) <span class="price">— $28/linear ft</span></div></div>
+            <div class="check-item" data-addon="steps" onclick="toggleAddon(this)"><div class="checkbox"></div><div class="text">Integrated Steps <span class="price">— $850/set</span></div></div>
+            <div class="check-item" data-addon="drain" onclick="toggleAddon(this)"><div class="checkbox"></div><div class="text">Deck Drains / Channel Drains <span class="price">— $650</span></div></div>
+            <div class="check-item" data-addon="colorsealer" onclick="toggleAddon(this)"><div class="checkbox"></div><div class="text">Color & Sealant Application <span class="price">— $2.50/sqft</span></div></div>
+            <div class="check-item" data-addon="permits" onclick="toggleAddon(this)"><div class="checkbox"></div><div class="text">Permits & Expenses <span class="price">— $198</span></div></div>
+            <div class="check-item" data-addon="access" onclick="toggleAddon(this)"><div class="checkbox"></div><div class="text">Difficult Access <span class="price">— $772</span></div></div>
+        </div>
+        <div class="btn-row">
+            <button class="btn btn-back" onclick="goBack(4)">Back</button>
+            <button class="btn btn-next" onclick="goNext(4)">Continue</button>
+        </div>
+    </div>
+
+    <!-- STEP 5: Contact + Consent -->
+    <div class="step" id="step5">
+        <h2>Almost done! Your contact info</h2>
+        <p class="sub">We need this to send your estimate and schedule your free consultation.</p>
+        <div class="input-group"><label class="required">Full Name</label><input type="text" id="leadName" placeholder="John Smith"></div>
+        <div class="input-group"><label class="required">Phone Number</label><input type="tel" id="leadPhone" placeholder="(330) 555-1234"></div>
+        <div class="input-group"><label class="required">Email Address</label><input type="email" id="leadEmail" placeholder="john@email.com"></div>
+        <div class="input-group"><label>Property Address</label><input type="text" id="leadAddress" placeholder="123 Main St, Niles OH 44446"></div>
+        <div class="input-group"><label>Anything else we should know?</label><textarea id="leadNotes" rows="3" placeholder="Tell us about your project..."></textarea></div>
+        <div class="consent-box"><label><input type="checkbox" id="consentSms"> I consent to receive text messages (SMS) from Marchese Concrete Couture regarding my estimate. Reply STOP to opt out.</label></div>
+        <div class="consent-box"><label><input type="checkbox" id="consentEmail"> I consent to receive emails from Marchese Concrete Couture including my estimate details.</label></div>
+        <div class="consent-box"><label><input type="checkbox" id="consentCall"> I consent to receive phone calls from Marchese Concrete Couture regarding my pool deck inquiry.</label></div>
+        <div class="btn-row">
+            <button class="btn btn-back" onclick="goBack(5)">Back</button>
+            <button class="btn btn-next" onclick="calculateAndSubmit()">Get My Estimate</button>
+        </div>
+    </div>
+
+    <!-- STEP 6: Result -->
+    <div class="step" id="step6">
+        <div class="result-card">
+            <div class="success-screen">
+                <div class="checkmark">✓</div>
+                <h2>Your Estimate Is Ready!</h2>
+                <p>We've noted your pool deck details and will be in touch shortly.</p>
+            </div>
+            <div class="price-label">Your Estimated Investment</div>
+            <div class="price" id="priceDisplay">$0,000</div>
+            <div class="price-note">Final price confirmed during your free on-site consultation.</div>
+            <div class="breakdown" id="breakdownArea"></div>
+            <div class="divider"></div>
+            <div class="action-cards">
+                <div class="action-card"><div class="ac-icon">📅</div><h3>Book Your Free Consultation</h3><p>A concrete specialist will visit your home, assess the site, and confirm your exact price.</p><a href="https://calendly.com/nrmdevelopersllc/30min" target="_blank" class="btn btn-green" style="width:100%;display:block;text-align:center;text-decoration:none;">Book Consultation Now</a></div>
+                <div class="action-card"><div class="ac-icon">📞</div><h3>Talk to a Specialist</h3><p>Have questions? We'll call you right back to walk through everything.</p><button class="btn btn-blue" onclick="requestVapiCall()" style="width:100%">Request a Call Back</button></div>
+            </div>
+            <div class="vapi-banner"><h3>📱 Check Your Phone</h3><p>We sent your estimate details and you'll receive a call from our team shortly.</p></div>
+            <p style="font-size:.8em;color:#999;margin-top:20px;text-align:center;">Marchese Concrete Couture | Veteran Owned & Operated | Northeast Ohio<br><a href="https://www.marchesesconcrete.com" style="color:var(--gold)">www.marchesesconcrete.com</a></p>
+        </div>
+    </div>
+</div>
+<script>
+let D = { finish:null, sqft:0, workType:null, addons:new Set() };
+let currentStep = 1; const TOTAL_STEPS = 6;
+const FINISH_RATE = { broom:10, exposed:14, stamped:18, overlay:12 };
+const FINISH_LABEL = { broom:'Broom Finish', exposed:'Exposed Aggregate', stamped:'Stamped / Decorative', overlay:'Cool Deck Overlay' };
+const GHL_API='https://services.leadconnectorhq.com', GHL_KEY='pit-31190290-b30e-4675-b3e6-37c44e2b7af4', GHL_LOC='wIDxu1QK0bPNCWCgRuVD';
+const VAPI_KEY='1eb7503f-223a-468a-96f8-3e411d4f3a42', VAPI_PHONE_ID='1695a89c-fd2d-46e3-a8d9-dc0579498f8c', VAPI_ASST_ID='ed58f8ab-0c3b-42fc-9bce-43d09594136f';
+const DISCORD_SIREN='https://discordapp.com/api/webhooks/1471966479414198302/p4urjp4GN8Fvtm7aEwTwwIAq6xGGNZVEPvgkAidoGIloCL2SUFQjCe-eYCQPD6SVXH--';
+const DISCORD_VICTORY='https://discordapp.com/api/webhooks/1471968463353286790/Z1vLYKToRBNz-WCzklumbpRRBURcIkB3VVGZsvf61LZzdxg7TjK1j6qq7I5QfrNdXnc5';
+
+function pick(step, field, value, el) { D[field]=value; el.parentElement.querySelectorAll('.option-card').forEach(c=>c.classList.remove('selected')); el.classList.add('selected'); setTimeout(()=>goNext(step),300); }
+let inputMode='direct';
+function setMode(m){inputMode=m;document.getElementById('modeDirectBtn').classList.toggle('active',m==='direct');document.getElementById('modeDimBtn').classList.toggle('active',m==='dimensions');document.getElementById('directMode').style.display=m==='direct'?'block':'none';document.getElementById('dimMode').style.display=m==='dimensions'?'block':'none';}
+function onSqftChange(){D.sqft=parseInt(document.getElementById('directSqft').value)||0;updateLive();}
+function onDimChange(){const l=parseFloat(document.getElementById('dimLength').value)||0,w=parseFloat(document.getElementById('dimWidth').value)||0;D.sqft=Math.round(l*w);updateLive();}
+function updateLive(){const el=document.getElementById('sqftLive'),btn=document.getElementById('btn2');if(D.sqft>0){el.innerHTML='<span class="highlight">'+D.sqft+' sqft</span> selected';btn.disabled=false;}else{el.textContent='';btn.disabled=true;}}
+function toggleAddon(el){const a=el.dataset.addon;el.classList.toggle('checked');D.addons.has(a)?D.addons.delete(a):D.addons.add(a);}
+function goNext(from){document.getElementById('step'+from).classList.remove('active');currentStep=from+1;document.getElementById('step'+currentStep).classList.add('active');updateProgress();window.scrollTo({top:0,behavior:'smooth'});}
+function goBack(from){document.getElementById('step'+from).classList.remove('active');currentStep=from-1;document.getElementById('step'+currentStep).classList.add('active');updateProgress();}
+function updateProgress(){const pct=Math.min((currentStep/TOTAL_STEPS)*100,100);document.getElementById('progressFill').style.width=pct+'%';document.getElementById('progressLabel').textContent='Step '+Math.min(currentStep,TOTAL_STEPS)+' of '+TOTAL_STEPS;}
+function fmt(n){return '$'+Math.round(n).toLocaleString();}
+
+function calculateAndSubmit(){
+    const name=document.getElementById('leadName').value.trim(),phone=document.getElementById('leadPhone').value.trim(),email=document.getElementById('leadEmail').value.trim(),address=document.getElementById('leadAddress').value.trim(),notes=document.getElementById('leadNotes').value.trim();
+    const cSms=document.getElementById('consentSms').checked,cEmail=document.getElementById('consentEmail').checked,cCall=document.getElementById('consentCall').checked;
+    if(!name||!phone||!email){alert('Please fill in your name, phone, and email.');return;}
+    if(!cSms&&!cEmail&&!cCall){alert('Please provide at least one consent option.');return;}
+    D.name=name;D.phone=phone;D.email=email;D.address=address;D.notes=notes;D.cSms=cSms;D.cEmail=cEmail;D.cCall=cCall;
+
+    const sqft=D.sqft||0, rate=FINISH_RATE[D.finish]||10;
+    let base=sqft*rate;
+    let demo=D.workType==='replace'?sqft*3.50:0;
+    let coping=D.addons.has('coping')?Math.round(sqft/10)*28:0;
+    let steps=D.addons.has('steps')?850:0;
+    let drain=D.addons.has('drain')?650:0;
+    let sealer=D.addons.has('colorsealer')?sqft*2.50:0;
+    let permits=D.addons.has('permits')?198:0;
+    let access=D.addons.has('access')?772:0;
+    let total=base+demo+coping+steps+drain+sealer+permits+access;
+    D.estimateDisplay=fmt(total);D.total=total;
+
+    document.getElementById('priceDisplay').textContent=D.estimateDisplay;
+    let html='';
+    html+='<div class="row"><span class="label">Finish Type</span><span class="value">'+FINISH_LABEL[D.finish]+'</span></div>';
+    html+='<div class="row"><span class="label">Deck Area</span><span class="value">'+sqft+' sqft</span></div>';
+    html+='<div class="row"><span class="label">Base Install</span><span class="value">'+fmt(base)+'</span></div>';
+    if(demo>0)html+='<div class="row"><span class="label">Demolition</span><span class="value">'+fmt(demo)+'</span></div>';
+    if(coping>0)html+='<div class="row"><span class="label">Pool Coping</span><span class="value">'+fmt(coping)+'</span></div>';
+    if(steps>0)html+='<div class="row"><span class="label">Steps</span><span class="value">'+fmt(steps)+'</span></div>';
+    if(drain>0)html+='<div class="row"><span class="label">Deck Drains</span><span class="value">'+fmt(drain)+'</span></div>';
+    if(sealer>0)html+='<div class="row"><span class="label">Color & Sealant</span><span class="value">'+fmt(sealer)+'</span></div>';
+    if(permits>0)html+='<div class="row"><span class="label">Permits</span><span class="value">'+fmt(permits)+'</span></div>';
+    if(access>0)html+='<div class="row"><span class="label">Difficult Access</span><span class="value">'+fmt(access)+'</span></div>';
+    html+='<div class="row total"><span class="label">Total Estimate</span><span class="value">'+D.estimateDisplay+'</span></div>';
+    document.getElementById('breakdownArea').innerHTML=html;
+
+    document.getElementById('step5').classList.remove('active');currentStep=6;document.getElementById('step6').classList.add('active');document.getElementById('progressWrap').style.display='none';window.scrollTo({top:0,behavior:'smooth'});
+    sendToDiscord();sendToGHL();
+}
+
+function sendToDiscord(){
+    fetch(DISCORD_VICTORY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({content:'🏊 **NEW POOL DECK LEAD** | '+D.name+' | '+D.phone+' | '+D.estimateDisplay+' | '+FINISH_LABEL[D.finish]+' | '+D.sqft+' sqft'})}).catch(()=>{});
+}
+
+function sendToGHL(){
+    const dnd={};
+    if(!D.cSms)dnd.SMS={status:'active',message:'No SMS consent',code:'No consent'};
+    if(!D.cEmail)dnd.Email={status:'active',message:'No email consent',code:'No consent'};
+    if(!D.cCall)dnd.Call={status:'active',message:'No call consent',code:'No consent'};
+    const payload={firstName:D.name.split(' ')[0],lastName:D.name.split(' ').slice(1).join(' ')||'',email:D.email,phone:D.phone,address1:D.address,tags:['pool-deck-estimator','pool-deck-lead'],source:'Pool Deck Estimator',locationId:GHL_LOC,customField:{service_type:'Pool Deck',quote_amount:Math.round(D.total),lead_source:'Pool Deck Estimator',message:'Finish: '+D.finish+' | Sqft: '+D.sqft+' | Work: '+D.workType+' | Add-ons: '+[...D.addons].join(',')+' | Notes: '+(D.notes||'None')}};
+    if(Object.keys(dnd).length>0)payload.dndSettings=dnd;
+    fetch(GHL_API+'/contacts/',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+GHL_KEY,'Version':'2021-07-28'},body:JSON.stringify(payload)}).then(r=>r.json()).then(d=>{D.ghlId=d.contact?d.contact.id:null;triggerVapiCall(D.ghlId);}).catch(e=>console.warn('GHL error:',e));
+}
+
+function triggerVapiCall(contactId){
+    if(!D.phone)return;
+    const phone='+1'+D.phone.replace(/\D/g,'').slice(-10);
+    fetch('https://api.vapi.ai/call',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+VAPI_KEY},body:JSON.stringify({assistantId:VAPI_ASST_ID,phoneNumberId:VAPI_PHONE_ID,customer:{number:phone,name:D.name},assistantOverrides:{variableValues:{leadName:D.name,service:'pool deck',address:D.address||'',estimateMin:String(D.total),estimateMax:String(D.total),contactId:contactId||''}},metadata:{contactId,source:'pool-deck-estimator'}})}).catch(e=>console.warn('VAPI:',e));
+}
+
+function requestVapiCall(){
+    const btn=event.target;btn.textContent='Calling you now...';btn.disabled=true;btn.style.opacity='.7';
+    triggerVapiCall(D.ghlId||null);
+    setTimeout(()=>{btn.textContent='Call initiated! Check your phone.';btn.style.background='linear-gradient(135deg,#16a34a,#22c55e)';},1500);
+}
+</script>
+</body>
+</html>

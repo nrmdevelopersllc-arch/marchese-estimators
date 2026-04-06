@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basement Waterproofing Estimator | Marchese Concrete Couture</title>
+    <meta name="description" content="Get an instant waterproofing estimate and book your free inspection. Serving Northeast Ohio.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4a44a;
+            --gold-light: #f0d48a;
+            --gold-dark: #b8872e;
+            --navy: #1a2332;
+            --navy-light: #243044;
+            --charcoal: #2c2c2c;
+            --white: #ffffff;
+            --light-gray: #f4f6f8;
+            --green: #22c55e;
+            --green-dark: #16a34a;
+            --red: #e74c3c;
+            --blue: #3b82f6;
+            --radius: 12px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--light-gray);
+            min-height: 100vh;
+            color: var(--charcoal);
+        }
+        .hero {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, #2a3a52 100%);
+            color: var(--white);
+            padding: 44px 20px 36px;
+            text-align: center;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(212,164,74,0.15);
+            border: 1px solid rgba(212,164,74,0.3);
+            color: var(--gold);
+            font-size: 0.7em; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+            padding: 5px 16px; border-radius: 20px; margin-bottom: 14px;
+        }
+        .hero h1 { font-family: 'Montserrat', sans-serif; font-size: clamp(1.6em,5vw,2.6em); font-weight: 900; line-height: 1.15; margin-bottom: 10px; }
+        .hero h1 span { color: var(--gold); }
+        .hero p { font-size: 1em; opacity: 0.8; max-width: 500px; margin: 0 auto 16px; line-height: 1.5; }
+        .hero-trust { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; font-size: 0.85em; opacity: 0.7; }
+        .hero-trust span::before { content: "\2713 "; color: var(--gold); font-weight: 700; }
+
+        .progress-wrap { background: var(--white); padding: 16px 20px; border-bottom: 1px solid #e0e0e0; position: sticky; top: 0; z-index: 100; }
+        .progress-bar { height: 6px; background: #e0e0e0; border-radius: 3px; overflow: hidden; margin-bottom: 8px; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--gold-dark), var(--gold)); border-radius: 3px; transition: width 0.4s ease; }
+        .progress-label { font-size: 0.8em; color: #888; text-align: center; }
+
+        .container { max-width: 640px; margin: 0 auto; padding: 24px 16px 40px; }
+        .step { display: none; }
+        .step.active { display: block; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .step h2 { font-family: 'Montserrat', sans-serif; font-size: 1.4em; font-weight: 800; margin-bottom: 6px; color: var(--navy); }
+        .step p.sub { color: #666; margin-bottom: 20px; font-size: 0.95em; }
+
+        .option-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+        .option-card { background: var(--white); border: 2px solid #e0e0e0; border-radius: var(--radius); padding: 18px 14px; text-align: center; cursor: pointer; transition: all 0.2s; }
+        .option-card:hover { border-color: var(--gold); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .option-card.selected { border-color: var(--gold); background: rgba(212,164,74,0.06); box-shadow: 0 0 0 3px rgba(212,164,74,0.15); }
+        .option-card .icon { font-size: 2em; margin-bottom: 8px; }
+        .option-card .label { font-weight: 700; font-size: 0.9em; color: var(--navy); }
+        .option-card .desc { font-size: 0.78em; color: #888; margin-top: 4px; }
+        .option-full { grid-column: 1 / -1; }
+
+        .input-group { margin-bottom: 16px; }
+        .input-group label { display: block; font-weight: 600; margin-bottom: 6px; color: var(--navy); font-size: 0.95em; }
+        .input-group input, .input-group select, .input-group textarea { width: 100%; padding: 14px 16px; border: 2px solid #e0e0e0; border-radius: var(--radius); font-size: 1em; font-family: inherit; transition: border-color 0.2s; }
+        .input-group input:focus, .input-group select:focus, .input-group textarea:focus { outline: none; border-color: var(--gold); }
+        .input-group .required::after { content: " *"; color: var(--red); }
+
+        .feet-input-wrap { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+        .feet-input-wrap input { flex: 1; padding: 16px; border: 2px solid #e0e0e0; border-radius: var(--radius); font-size: 1.3em; font-weight: 700; text-align: center; color: var(--navy); }
+        .feet-input-wrap input:focus { border-color: var(--gold); outline: none; }
+        .feet-input-wrap .unit { font-weight: 700; color: #666; font-size: 1em; white-space: nowrap; }
+        .feet-helper { background: rgba(212,164,74,0.08); border: 1px solid rgba(212,164,74,0.2); border-radius: var(--radius); padding: 14px; margin-bottom: 20px; }
+        .feet-helper p { font-size: 0.85em; color: #555; line-height: 1.5; }
+        .feet-helper strong { color: var(--navy); }
+
+        .btn-row { display: flex; gap: 12px; margin-top: 24px; }
+        .btn { flex: 1; padding: 16px; border: none; border-radius: var(--radius); font-size: 1em; font-weight: 700; cursor: pointer; transition: all 0.2s; font-family: inherit; }
+        .btn-back { background: #e8e8e8; color: #555; }
+        .btn-next { background: linear-gradient(135deg, var(--gold-dark), var(--gold)); color: var(--white); box-shadow: 0 4px 14px rgba(212,164,74,0.3); }
+        .btn-next:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(212,164,74,0.4); }
+        .btn-next:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+        .btn-green { background: linear-gradient(135deg, var(--green-dark), var(--green)); color: var(--white); box-shadow: 0 4px 14px rgba(34,197,94,0.3); }
+        .btn-green:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(34,197,94,0.4); }
+        .btn-blue { background: linear-gradient(135deg, #2563eb, var(--blue)); color: var(--white); box-shadow: 0 4px 14px rgba(59,130,246,0.3); }
+        .btn-outline { background: transparent; border: 2px solid var(--gold); color: var(--gold-dark); }
+
+        .check-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 20px; }
+        .check-item { display: flex; align-items: center; gap: 12px; background: var(--white); border: 2px solid #e0e0e0; border-radius: var(--radius); padding: 14px 16px; cursor: pointer; transition: all 0.2s; }
+        .check-item:hover { border-color: var(--gold); }
+        .check-item.checked { border-color: var(--gold); background: rgba(212,164,74,0.06); }
+        .check-item .checkbox { width: 22px; height: 22px; border: 2px solid #ccc; border-radius: 5px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.2s; }
+        .check-item.checked .checkbox { background: var(--gold); border-color: var(--gold); color: white; }
+        .check-item .text { font-weight: 600; font-size: 0.95em; }
+
+        .result-card { background: var(--white); border-radius: 16px; padding: 32px 24px; box-shadow: 0 4px 24px rgba(0,0,0,0.08); text-align: center; }
+        .result-card .price-label { font-size: 0.85em; color: #888; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+        .result-card .price { font-family: 'Montserrat', sans-serif; font-size: 2.4em; font-weight: 900; color: var(--navy); margin-bottom: 4px; }
+        .result-card .price-note { font-size: 0.85em; color: #888; margin-bottom: 24px; }
+        .breakdown { text-align: left; border-top: 1px solid #eee; padding-top: 18px; margin-top: 8px; }
+        .breakdown .row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 0.9em; }
+        .breakdown .row .label { color: #666; }
+        .breakdown .row .value { font-weight: 600; color: var(--navy); }
+        .breakdown .row.total { border-top: 2px solid var(--gold); padding-top: 14px; margin-top: 8px; font-size: 1.05em; }
+        .breakdown .row.total .label { color: var(--navy); font-weight: 700; }
+        .breakdown .row.total .value { color: var(--gold-dark); font-weight: 800; font-size: 1.1em; }
+        .divider { height: 1px; background: #eee; margin: 20px 0; }
+
+        /* CONSENT */
+        .consent-box { background: #f9fafb; border: 1px solid #e0e0e0; border-radius: var(--radius); padding: 14px; margin: 16px 0; }
+        .consent-box label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-size: 0.82em; color: #555; line-height: 1.5; }
+        .consent-box input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; accent-color: var(--gold); }
+
+        /* SUCCESS ACTIONS */
+        .success-screen { text-align: center; padding: 20px 0; }
+        .success-screen .checkmark { width: 80px; height: 80px; background: var(--green); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 2.5em; color: white; }
+        .success-screen h2 { font-family: 'Montserrat', sans-serif; color: var(--navy); margin-bottom: 10px; }
+        .success-screen p { color: #666; line-height: 1.6; }
+
+        .action-cards { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 24px 0; text-align: left; }
+        .action-card { background: var(--white); border: 2px solid #e0e0e0; border-radius: var(--radius); padding: 20px; transition: all 0.2s; }
+        .action-card:hover { border-color: var(--gold); box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+        .action-card .ac-icon { font-size: 1.8em; margin-bottom: 8px; }
+        .action-card h3 { font-family: 'Montserrat', sans-serif; font-size: 1em; color: var(--navy); margin-bottom: 4px; }
+        .action-card p { font-size: 0.85em; color: #888; margin-bottom: 12px; line-height: 1.4; }
+
+        .vapi-banner { background: linear-gradient(135deg, var(--navy), var(--navy-light)); color: white; border-radius: var(--radius); padding: 20px; margin: 20px 0; text-align: center; }
+        .vapi-banner h3 { font-family: 'Montserrat', sans-serif; margin-bottom: 6px; }
+        .vapi-banner p { font-size: 0.85em; opacity: 0.8; margin-bottom: 14px; }
+
+        @media (max-width: 500px) { .option-grid { grid-template-columns: 1fr; } .hero { padding: 32px 16px 28px; } }
+    </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-badge">Free Instant Estimate</div>
+    <h1>Basement <span>Waterproofing</span> Estimator</h1>
+    <p>Answer a few questions and get a personalized estimate in under 60 seconds. Book your free inspection instantly.</p>
+    <div class="hero-trust">
+        <span>Licensed &amp; Insured</span>
+        <span>Free Inspections</span>
+        <span>NE Ohio</span>
+    </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-wrap" id="progressWrap">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:16%"></div></div>
+    <div class="progress-label" id="progressLabel">Step 1 of 6</div>
+</div>
+
+<div class="container">
+
+    <!-- STEP 1: System Type -->
+    <div class="step active" id="step1">
+        <h2>What type of waterproofing?</h2>
+        <p class="sub">Select the system that best fits your situation.</p>
+        <div class="option-grid">
+            <div class="option-card" onclick="selectOption(1,'systemType','interior',this)">
+                <div class="icon">&#127968;</div>
+                <div class="label">Interior System</div>
+                <div class="desc">French drain, sump pump, interior wall sealing</div>
+            </div>
+            <div class="option-card" onclick="selectOption(1,'systemType','exterior',this)">
+                <div class="icon">&#127959;</div>
+                <div class="label">Exterior System</div>
+                <div class="desc">Excavation, membrane, exterior drain tile</div>
+            </div>
+            <div class="option-card option-full" onclick="selectOption(1,'systemType','not_sure',this)">
+                <div class="icon">&#129300;</div>
+                <div class="label">Not Sure Yet</div>
+                <div class="desc">No problem - we will figure it out during your free inspection</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STEP 2: Linear Feet -->
+    <div class="step" id="step2">
+        <h2>How many linear feet of wall?</h2>
+        <p class="sub">Measure the total length of foundation wall that needs waterproofing.</p>
+        <div class="feet-input-wrap">
+            <input type="number" id="linearFeet" min="10" max="500" placeholder="120" oninput="updateFeetPreview()">
+            <div class="unit">linear feet</div>
+        </div>
+        <div class="feet-helper">
+            <p><strong>Not sure how to measure?</strong> Walk along the inside of your basement walls where you see water problems. Count your steps (each step is about 2.5 feet). A typical full basement perimeter is 80-160 feet. If only some walls have issues, just measure those.</p>
+        </div>
+        <div id="feetPreview" style="text-align:center;font-size:0.9em;color:#888;"></div>
+        <div class="btn-row">
+            <button class="btn btn-back" onclick="goBack(2)">Back</button>
+            <button class="btn btn-next" id="btn2" onclick="goNext(2)" disabled>Continue</button>
+        </div>
+    </div>
+
+    <!-- STEP 3: Sump Pump -->
+    <div class="step" id="step3">
+        <h2>Do you need a sump pump?</h2>
+        <p class="sub">A sump pump removes collected water from your basement.</p>
+        <div class="option-grid">
+            <div class="option-card" onclick="selectOption(3,'sumpPump','yes',this)">
+                <div class="icon">&#9989;</div>
+                <div class="label">Yes, Include Pump</div>
+                <div class="desc">New sump pump with basin and discharge line</div>
+            </div>
+            <div class="option-card" onclick="selectOption(3,'sumpPump','no',this)">
+                <div class="icon">&#9940;</div>
+                <div class="label">No / Already Have One</div>
+                <div class="desc">Skip the pump or use my existing one</div>
+            </div>
+            <div class="option-card option-full" onclick="selectOption(3,'sumpPump','not_sure',this)">
+                <div class="icon">&#129300;</div>
+                <div class="label">Not Sure</div>
+                <div class="desc">We will assess during your free inspection</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STEP 4: Additional Issues -->
+    <div class="step" id="step4">
+        <h2>Any additional issues?</h2>
+        <p class="sub">Select all that apply to help us prepare for your project.</p>
+        <div class="check-grid">
+            <div class="check-item" onclick="toggleCheck(this,'cracks')"><div class="checkbox"></div><div class="text">Foundation cracks visible</div></div>
+            <div class="check-item" onclick="toggleCheck(this,'mold')"><div class="checkbox"></div><div class="text">Mold or mildew present</div></div>
+            <div class="check-item" onclick="toggleCheck(this,'standing')"><div class="checkbox"></div><div class="text">Standing water after rain</div></div>
+            <div class="check-item" onclick="toggleCheck(this,'seepage')"><div class="checkbox"></div><div class="text">Wall seepage or dampness</div></div>
+            <div class="check-item" onclick="toggleCheck(this,'odor')"><div class="checkbox"></div><div class="text">Musty odor in basement</div></div>
+            <div class="check-item" onclick="toggleCheck(this,'none')"><div class="checkbox"></div><div class="text">None of the above</div></div>
+        </div>
+        <div class="btn-row">
+            <button class="btn btn-back" onclick="goBack(4)">Back</button>
+            <button class="btn btn-next" onclick="goNext(4)">Continue</button>
+        </div>
+    </div>
+
+    <!-- STEP 5: Contact Info + Consent -->
+    <div class="step" id="step5">
+        <h2>Almost done! Your contact info</h2>
+        <p class="sub">We need this to send your estimate and schedule your free inspection.</p>
+        <div class="input-group">
+            <label class="required">Full Name</label>
+            <input type="text" id="leadName" placeholder="John Smith">
+        </div>
+        <div class="input-group">
+            <label class="required">Phone Number</label>
+            <input type="tel" id="leadPhone" placeholder="(330) 555-1234">
+        </div>
+        <div class="input-group">
+            <label class="required">Email Address</label>
+            <input type="email" id="leadEmail" placeholder="john@email.com">
+        </div>
+        <div class="input-group">
+            <label>Property Address</label>
+            <input type="text" id="leadAddress" placeholder="123 Main St, Niles OH 44446">
+        </div>
+        <div class="input-group">
+            <label>Anything else we should know?</label>
+            <textarea id="leadNotes" rows="3" placeholder="Tell us about your situation..."></textarea>
+        </div>
+
+        <div class="consent-box">
+            <label>
+                <input type="checkbox" id="consentSms">
+                I consent to receive text messages (SMS) from Marchese Concrete Couture regarding my estimate and inspection. Message and data rates may apply. Reply STOP to opt out at any time.
+            </label>
+        </div>
+        <div class="consent-box">
+            <label>
+                <input type="checkbox" id="consentEmail">
+                I consent to receive emails from Marchese Concrete Couture including my estimate details, appointment confirmations, and related communications.
+            </label>
+        </div>
+        <div class="consent-box">
+            <label>
+                <input type="checkbox" id="consentCall">
+                I consent to receive phone calls from Marchese Concrete Couture, including automated calls, regarding my waterproofing inquiry.
+            </label>
+        </div>
+
+        <div class="btn-row">
+            <button class="btn btn-back" onclick="goBack(5)">Back</button>
+            <button class="btn btn-next" onclick="calculateAndSubmit()">Get My Estimate</button>
+        </div>
+    </div>
+
+    <!-- STEP 6: Result + Booking + VAPI -->
+    <div class="step" id="step6">
+        <div class="result-card">
+            <div class="success-screen">
+                <div class="checkmark">&#10003;</div>
+                <h2>Your Estimate Is Ready!</h2>
+                <p>We have emailed and texted your estimate details.</p>
+            </div>
+
+            <div class="price-label">Your Estimated Investment</div>
+            <div class="price" id="priceDisplay">$0,000</div>
+            <div class="price-note">Final price confirmed during your free on-site inspection.</div>
+
+            <div class="breakdown" id="breakdownArea"></div>
+
+            <div class="divider"></div>
+
+            <!-- ACTION CARDS -->
+            <div class="action-cards">
+                <div class="action-card">
+                    <div class="ac-icon">&#128197;</div>
+                    <h3>Book Your Free Inspection</h3>
+                    <p>Pick a time that works for you. A waterproofing specialist will come to your home, assess the situation, and confirm your estimate.</p>
+                    <a href="https://calendly.com/nrmdevelopersllc/30min" target="_blank" class="btn btn-green" style="width:100%;display:block;text-align:center;text-decoration:none;">Book Inspection Now</a>
+                </div>
+
+                <div class="action-card">
+                    <div class="ac-icon">&#128222;</div>
+                    <h3>Talk to a Specialist</h3>
+                    <p>Have questions about your estimate? Our customer care team can walk you through everything and help you decide the best approach.</p>
+                    <button class="btn btn-blue" onclick="requestVapiCall()" style="width:100%">Request a Call Back</button>
+                </div>
+            </div>
+
+            <div class="vapi-banner">
+                <h3>&#128241; Check Your Phone</h3>
+                <p>We just sent your estimate details via text and email. You will also receive a call from our team within 24 hours to answer any questions.</p>
+            </div>
+
+            <p style="font-size:0.8em; color:#999; margin-top:20px; text-align:center;">
+                Marchese Concrete Couture | Licensed &amp; Insured | Northeast Ohio<br>
+                <a href="https://www.marchesesconcrete.com" style="color:var(--gold);">www.marchesesconcrete.com</a>
+            </p>
+        </div>
+    </div>
+
+</div>
+
+<!-- Calendly handles booking externally -->
+
+<script>
+    // STATE
+    let data = { systemType: null, linearFeet: 0, sumpPump: null, issues: [] };
+    let currentStep = 1;
+    const TOTAL_STEPS = 6;
+
+    // PRICING (NEVER shown to customer)
+    const PRICING = { interior_per_ft: 72, exterior_per_ft: 172, sump_pump: 2400, permit: 300 };
+
+    // GHL Config
+    const GHL_API = 'https://services.leadconnectorhq.com';
+    const GHL_KEY = 'pit-31190290-b30e-4675-b3e6-37c44e2b7af4';
+    const GHL_LOC = 'wIDxu1QK0bPNCWCgRuVD';
+    const GHL_CAL_SLUG = 'scheduleanappointmentcallwithus-230ad544-8f6f-4125-9d14-f1b202f0becc-7fdb3832-39a9-4c80-a146-60233fb444a1-aaa07f1f-456b-4ccc-81e4-adb0ad437aa3-0b2d0529-cb48-461f-b8b5-712b398e91eb-fcbf65a8-70d2-4009-b786-ac4166822f0b-0f63997e-5577-46ae-9f21-00d7deb09698-e6c21248-3365-4355-9454-17fdbd70ec1e-8b95828a-650c-41a7-9b5b-453855dce734-8dda7b22-1142-4021-8dfc-111b3ef84155-f97c6afe-ae0a-48f4-a6cb-868f7ec9020c-5c4b1d30-8e32-4a3d-9142-617df2faa33d-15d6fb8b-f278-4503-98e4-f435ca7bb65e-1cb0ec42-d374-4a1a-b923-59c59dcc4791-c04f60e7-15a7-4cfc-a977-30d02f1c83fe-9e2a0269-9b69-4caa-95c7-327b47eef86a-67e76105-8fcf-4dfa-ae41-6e79f25ac2b9-a5efd8ab-665e-4d33-92a0-ed7340c12c95-b998ccc8-4c4e-4bed-8bc8-873bed43388b-28d7c33d-3863-400d-afe6-b314dd4437d5';
+
+    // Discord webhooks
+    const DISCORD_SIREN = 'https://discordapp.com/api/webhooks/1471966479414198302/p4urjp4GN8Fvtm7aEwTwwIAq6xGGNZVEPvgkAidoGIloCL2SUFQjCe-eYCQPD6SVXH--';
+    const DISCORD_VICTORY = 'https://discordapp.com/api/webhooks/1471968463353286790/Z1vLYKToRBNz-WCzklumbpRRBURcIkB3VVGZsvf61LZzdxg7TjK1j6qq7I5QfrNdXnc5';
+
+    function selectOption(step, field, value, el) {
+        data[field] = value;
+        el.parentElement.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+        el.classList.add('selected');
+        setTimeout(() => goNext(step), 300);
+    }
+
+    function toggleCheck(el, value) {
+        el.classList.toggle('checked');
+        if (value === 'none') {
+            el.parentElement.querySelectorAll('.check-item').forEach(c => { if (c !== el) c.classList.remove('checked'); });
+            data.issues = ['none'];
+        } else {
+            el.parentElement.querySelectorAll('.check-item').forEach(c => {
+                if (c.querySelector('.text').textContent === 'None of the above') c.classList.remove('checked');
+            });
+            data.issues = data.issues.filter(i => i !== 'none');
+            if (el.classList.contains('checked')) { if (!data.issues.includes(value)) data.issues.push(value); }
+            else { data.issues = data.issues.filter(i => i !== value); }
+        }
+    }
+
+    function updateFeetPreview() {
+        const ft = parseInt(document.getElementById('linearFeet').value) || 0;
+        data.linearFeet = ft;
+        document.getElementById('btn2').disabled = ft < 10;
+        document.getElementById('feetPreview').textContent = ft >= 10 ? ft + ' linear feet selected' : '';
+    }
+
+    function goNext(fromStep) {
+        document.getElementById('step' + fromStep).classList.remove('active');
+        currentStep = fromStep + 1;
+        document.getElementById('step' + currentStep).classList.add('active');
+        updateProgress();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function goBack(fromStep) {
+        document.getElementById('step' + fromStep).classList.remove('active');
+        currentStep = fromStep - 1;
+        document.getElementById('step' + currentStep).classList.add('active');
+        updateProgress();
+    }
+    function updateProgress() {
+        const pct = Math.min((currentStep / TOTAL_STEPS) * 100, 100);
+        document.getElementById('progressFill').style.width = pct + '%';
+        document.getElementById('progressLabel').textContent = 'Step ' + Math.min(currentStep, TOTAL_STEPS) + ' of ' + TOTAL_STEPS;
+    }
+
+    function calculateAndSubmit() {
+        const name = document.getElementById('leadName').value.trim();
+        const phone = document.getElementById('leadPhone').value.trim();
+        const email = document.getElementById('leadEmail').value.trim();
+        const address = document.getElementById('leadAddress').value.trim();
+        const notes = document.getElementById('leadNotes').value.trim();
+        const consentSms = document.getElementById('consentSms').checked;
+        const consentEmail = document.getElementById('consentEmail').checked;
+        const consentCall = document.getElementById('consentCall').checked;
+
+        if (!name || !phone || !email) { alert('Please fill in your name, phone number, and email address.'); return; }
+        if (!consentSms && !consentEmail && !consentCall) { alert('Please provide at least one consent option so we can contact you about your estimate.'); return; }
+
+        data.name = name; data.phone = phone; data.email = email; data.address = address; data.notes = notes;
+        data.consentSms = consentSms; data.consentEmail = consentEmail; data.consentCall = consentCall;
+
+        // Calculate
+        const ft = data.linearFeet || 100;
+        let sysType = data.systemType || 'interior';
+        if (sysType === 'not_sure') sysType = 'interior';
+        const ratePerFt = sysType === 'exterior' ? PRICING.exterior_per_ft : PRICING.interior_per_ft;
+        let wallCost = ft * ratePerFt;
+        let pumpCost = (data.sumpPump === 'yes' || data.sumpPump === 'not_sure') ? PRICING.sump_pump : 0;
+        let total = wallCost + pumpCost + PRICING.permit;
+
+        let low = Math.round(total * 0.92 / 50) * 50;
+        let high = Math.round(total * 1.08 / 50) * 50;
+
+        data.estimateLow = low; data.estimateHigh = high;
+        data.estimateDisplay = '$' + low.toLocaleString() + ' - $' + high.toLocaleString();
+
+        // Display
+        document.getElementById('priceDisplay').textContent = data.estimateDisplay;
+        const typeLabel = sysType === 'exterior' ? 'Exterior Waterproofing System' : 'Interior Waterproofing System';
+        const pumpLabel = data.sumpPump === 'yes' ? 'Included' : data.sumpPump === 'not_sure' ? 'TBD at Inspection' : 'Not Included';
+        const issueList = data.issues.filter(i => i !== 'none').join(', ') || 'None reported';
+
+        let html = '';
+        html += '<div class="row"><span class="label">System Type</span><span class="value">' + typeLabel + '</span></div>';
+        html += '<div class="row"><span class="label">Foundation Wall</span><span class="value">' + ft + ' linear feet</span></div>';
+        html += '<div class="row"><span class="label">Sump Pump</span><span class="value">' + pumpLabel + '</span></div>';
+        html += '<div class="row"><span class="label">Additional Issues</span><span class="value">' + issueList + '</span></div>';
+        html += '<div class="row total"><span class="label">Estimated Range</span><span class="value">' + data.estimateDisplay + '</span></div>';
+        document.getElementById('breakdownArea').innerHTML = html;
+
+        // Show result
+        document.getElementById('step5').classList.remove('active');
+        currentStep = 6;
+        document.getElementById('step6').classList.add('active');
+        document.getElementById('progressWrap').style.display = 'none';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        // SEND EVERYTHING
+        sendToDiscord(typeLabel, pumpLabel, issueList);
+        sendToGHL(typeLabel);
+    }
+
+    function sendToDiscord(typeLabel, pumpLabel, issueList) {
+        const consentList = [];
+        if (data.consentSms) consentList.push('SMS');
+        if (data.consentEmail) consentList.push('Email');
+        if (data.consentCall) consentList.push('Phone');
+
+        const payload = { embeds: [{ title: '&#127754; NEW WATERPROOFING LEAD', color: 3447003, fields: [
+            { name: 'Name', value: data.name, inline: true },
+            { name: 'Phone', value: data.phone, inline: true },
+            { name: 'Email', value: data.email, inline: true },
+            { name: 'Address', value: data.address || 'Not provided', inline: true },
+            { name: 'Estimate', value: data.estimateDisplay, inline: true },
+            { name: 'System', value: typeLabel, inline: true },
+            { name: 'Linear Feet', value: data.linearFeet + ' ft', inline: true },
+            { name: 'Sump Pump', value: pumpLabel, inline: true },
+            { name: 'Consent', value: consentList.join(', '), inline: true },
+            { name: 'Issues', value: data.issues.join(', ') || 'None' },
+            { name: 'Notes', value: data.notes || 'None' }
+        ], footer: { text: 'Concrete Couture Estimator v3' }, timestamp: new Date().toISOString() }] };
+
+        fetch(DISCORD_SIREN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).catch(e => console.error(e));
+        fetch(DISCORD_VICTORY, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+            content: '&#127754; **NEW LEAD** | ' + data.name + ' | ' + data.phone + ' | ' + data.estimateDisplay + ' | ' + typeLabel
+        }) }).catch(e => console.error(e));
+    }
+
+    function sendToGHL(typeLabel) {
+        const dndSettings = {};
+        if (!data.consentSms) dndSettings.SMS = { status: 'active', message: 'No SMS consent', code: 'No consent' };
+        if (!data.consentEmail) dndSettings.Email = { status: 'active', message: 'No email consent', code: 'No consent' };
+        if (!data.consentCall) dndSettings.Call = { status: 'active', message: 'No call consent', code: 'No consent' };
+
+        const contactPayload = {
+            firstName: data.name.split(' ')[0],
+            lastName: data.name.split(' ').slice(1).join(' ') || '',
+            email: data.email,
+            phone: data.phone,
+            address1: data.address,
+            tags: ['waterproofing-estimator', 'meta-ad', 'basement-lead', data.systemType === 'exterior' ? 'exterior-system' : 'interior-system'],
+            source: 'Waterproofing Estimator v3',
+            locationId: GHL_LOC,
+            customField: {
+                service_type: typeLabel,
+                quote_amount: data.estimateHigh,
+                lead_source: 'Waterproofing Estimator',
+                project_timeline: 'Pending Inspection',
+                message: 'Linear feet: ' + data.linearFeet + ' | Sump pump: ' + data.sumpPump + ' | Issues: ' + data.issues.join(', ') + ' | Notes: ' + (data.notes || 'None') + ' | Consent: SMS=' + data.consentSms + ' Email=' + data.consentEmail + ' Call=' + data.consentCall
+            }
+        };
+
+        // Only set DND if they did NOT consent
+        if (Object.keys(dndSettings).length > 0) {
+            contactPayload.dndSettings = dndSettings;
+        }
+
+        fetch(GHL_API + '/contacts/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + GHL_KEY, 'Version': '2021-07-28' },
+            body: JSON.stringify(contactPayload)
+        }).then(r => r.json()).then(d => {
+            console.log('GHL contact created:', d);
+            data.ghlContactId = d.contact ? d.contact.id : null;
+
+            // Trigger VAPI call directly after GHL contact created
+            triggerVapiCall(d.contact ? d.contact.id : null);
+        }).catch(e => console.error('GHL error:', e));
+    }
+
+    // Direct VAPI credentials
+    const VAPI_KEY = '1eb7503f-223a-468a-96f8-3e411d4f3a42';
+    const VAPI_PHONE_ID = '1695a89c-fd2d-46e3-a8d9-dc0579498f8c';
+    const VAPI_ASST_ID = 'ed58f8ab-0c3b-42fc-9bce-43d09594136f';
+
+    function triggerVapiCall(contactId) {
+        if (!data.phone) return;
+        const phone = '+1' + data.phone.replace(/\D/g,'').slice(-10);
+        const body = {
+            assistantId: VAPI_ASST_ID,
+            phoneNumberId: VAPI_PHONE_ID,
+            customer: { number: phone, name: data.name },
+            assistantOverrides: { variableValues: {
+                leadName: data.name, service: 'basement waterproofing',
+                address: data.address || '', estimateMin: String(data.estimateLow),
+                estimateMax: String(data.estimateHigh), contactId: contactId || ''
+            }},
+            metadata: { contactId, source: 'waterproofing-estimator-v3' }
+        };
+        fetch('https://api.vapi.ai/call', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + VAPI_KEY },
+            body: JSON.stringify(body)
+        }).then(r => r.json()).then(d => {
+            console.log('VAPI call triggered:', d.id);
+            fetch(DISCORD_SIREN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+                content: '📞 **VAPI AUTO-CALL** | ' + data.name + ' | ' + data.phone + ' | ' + data.estimateDisplay + ' | Call ID: ' + (d.id || 'N/A')
+            }) }).catch(()=>{});
+        }).catch(e => console.warn('VAPI call error:', e));
+    }
+
+    function requestVapiCall() {
+        if (!data.phone) { alert('No phone number on file.'); return; }
+        const btn = event.target;
+        btn.textContent = 'Calling you now...';
+        btn.disabled = true; btn.style.opacity = '0.7';
+        triggerVapiCall(data.ghlContactId || null);
+        setTimeout(() => {
+            btn.textContent = 'Call initiated! Check your phone.';
+            btn.style.background = 'linear-gradient(135deg, #16a34a, #22c55e)';
+        }, 1500);
+    }
+</script>
+
+</body>
+</html>

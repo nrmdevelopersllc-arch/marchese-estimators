@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADA Accessibility Estimator | Marchese Concrete Couture</title>
+    <meta name="description" content="Get an instant ADA accessibility estimate in 60 seconds. Veteran Owned & Operated. Serving Northeast Ohio.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root{--gold:#d4a44a;--gold-dark:#b8872e;--navy:#1a2332;--navy-light:#243044;--charcoal:#2c2c2c;--white:#fff;--light-gray:#f4f6f8;--green:#22c55e;--green-dark:#16a34a;--red:#e74c3c;--blue:#3b82f6;--radius:12px}
+        *{margin:0;padding:0;box-sizing:border-box}body{font-family:'Inter',-apple-system,sans-serif;background:var(--light-gray);min-height:100vh;color:var(--charcoal)}
+        .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 60%,#2a3a52 100%);color:var(--white);padding:44px 20px 36px;text-align:center}
+        .hero-badge{display:inline-block;background:rgba(212,164,74,.15);border:1px solid rgba(212,164,74,.3);color:var(--gold);font-size:.7em;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:5px 16px;border-radius:20px;margin-bottom:14px}
+        .hero h1{font-family:'Montserrat',sans-serif;font-size:clamp(1.6em,5vw,2.6em);font-weight:900;line-height:1.15;margin-bottom:10px}.hero h1 span{color:var(--gold)}
+        .hero p{font-size:1em;opacity:.8;max-width:500px;margin:0 auto 16px;line-height:1.5}
+        .hero-trust{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;font-size:.85em;opacity:.7}.hero-trust span::before{content:"\2713 ";color:var(--gold);font-weight:700}
+        .progress-wrap{background:var(--white);padding:16px 20px;border-bottom:1px solid #e0e0e0;position:sticky;top:0;z-index:100}
+        .progress-bar{height:6px;background:#e0e0e0;border-radius:3px;overflow:hidden;margin-bottom:8px}
+        .progress-fill{height:100%;background:linear-gradient(90deg,var(--gold-dark),var(--gold));border-radius:3px;transition:width .4s ease}
+        .progress-label{font-size:.8em;color:#888;text-align:center}
+        .container{max-width:640px;margin:0 auto;padding:24px 16px 40px}
+        .step{display:none}.step.active{display:block;animation:fadeIn .3s ease}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+        .step h2{font-family:'Montserrat',sans-serif;font-size:1.4em;font-weight:800;margin-bottom:6px;color:var(--navy)}.step p.sub{color:#666;margin-bottom:20px;font-size:.95em}
+        .option-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+        .option-card{background:var(--white);border:2px solid #e0e0e0;border-radius:var(--radius);padding:18px 14px;text-align:center;cursor:pointer;transition:all .2s}
+        .option-card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08)}
+        .option-card.selected{border-color:var(--gold);background:rgba(212,164,74,.06);box-shadow:0 0 0 3px rgba(212,164,74,.15)}
+        .option-card .icon{font-size:2em;margin-bottom:8px}.option-card .label{font-weight:700;font-size:.9em;color:var(--navy)}.option-card .desc{font-size:.78em;color:#888;margin-top:4px}
+        .option-full{grid-column:1/-1}
+        .input-group{margin-bottom:16px}.input-group label{display:block;font-weight:600;margin-bottom:6px;color:var(--navy);font-size:.95em}
+        .input-group input,.input-group select,.input-group textarea{width:100%;padding:14px 16px;border:2px solid #e0e0e0;border-radius:var(--radius);font-size:1em;font-family:inherit;transition:border-color .2s}
+        .input-group input:focus,.input-group select:focus,.input-group textarea:focus{outline:none;border-color:var(--gold)}
+        .input-group .required::after{content:" *";color:var(--red)}
+        .check-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:20px}
+        .check-item{display:flex;align-items:center;gap:12px;background:var(--white);border:2px solid #e0e0e0;border-radius:var(--radius);padding:14px 16px;cursor:pointer;transition:all .2s}
+        .check-item:hover{border-color:var(--gold)}.check-item.checked{border-color:var(--gold);background:rgba(212,164,74,.06)}
+        .check-item .checkbox{width:22px;height:22px;border:2px solid #ccc;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
+        .check-item.checked .checkbox{background:var(--gold);border-color:var(--gold);color:white}
+        .check-item .text{font-weight:600;font-size:.95em}.check-item .text .price{font-weight:400;color:#888;font-size:.88em}
+        .btn-row{display:flex;gap:12px;margin-top:24px}
+        .btn{flex:1;padding:16px;border:none;border-radius:var(--radius);font-size:1em;font-weight:700;cursor:pointer;transition:all .2s;font-family:inherit}
+        .btn-back{background:#e8e8e8;color:#555}
+        .btn-next{background:linear-gradient(135deg,var(--gold-dark),var(--gold));color:var(--white);box-shadow:0 4px 14px rgba(212,164,74,.3)}
+        .btn-next:hover{transform:translateY(-1px)}.btn-next:disabled{opacity:.5;cursor:not-allowed;transform:none}
+        .btn-green{background:linear-gradient(135deg,var(--green-dark),var(--green));color:var(--white)}
+        .btn-blue{background:linear-gradient(135deg,#2563eb,var(--blue));color:var(--white)}
+        .result-card{background:var(--white);border-radius:16px;padding:32px 24px;box-shadow:0 4px 24px rgba(0,0,0,.08);text-align:center}
+        .success-screen{text-align:center;padding:20px 0}
+        .success-screen .checkmark{width:80px;height:80px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:2.5em;color:white}
+        .success-screen h2{font-family:'Montserrat',sans-serif;color:var(--navy);margin-bottom:10px}.success-screen p{color:#666;line-height:1.6}
+        .price-label{font-size:.85em;color:#888;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+        .price{font-family:'Montserrat',sans-serif;font-size:2.4em;font-weight:900;color:var(--navy);margin-bottom:4px}
+        .price-note{font-size:.85em;color:#888;margin-bottom:24px}
+        .breakdown{text-align:left;border-top:1px solid #eee;padding-top:18px;margin-top:8px}
+        .breakdown .row{display:flex;justify-content:space-between;padding:8px 0;font-size:.9em}
+        .breakdown .row .label{color:#666}.breakdown .row .value{font-weight:600;color:var(--navy)}
+        .breakdown .row.total{border-top:2px solid var(--gold);padding-top:14px;margin-top:8px;font-size:1.05em}
+        .breakdown .row.total .label{color:var(--navy);font-weight:700}.breakdown .row.total .value{color:var(--gold-dark);font-weight:800;font-size:1.1em}
+        .divider{height:1px;background:#eee;margin:20px 0}
+        .action-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:24px 0;text-align:left}
+        .action-card{background:var(--white);border:2px solid #e0e0e0;border-radius:var(--radius);padding:20px;transition:all .2s}
+        .action-card:hover{border-color:var(--gold)}.action-card .ac-icon{font-size:1.8em;margin-bottom:8px}
+        .action-card h3{font-family:'Montserrat',sans-serif;font-size:1em;color:var(--navy);margin-bottom:4px}
+        .action-card p{font-size:.85em;color:#888;margin-bottom:12px;line-height:1.4}
+        .vapi-banner{background:linear-gradient(135deg,var(--navy),var(--navy-light));color:white;border-radius:var(--radius);padding:20px;margin:20px 0;text-align:center}
+        .vapi-banner h3{font-family:'Montserrat',sans-serif;margin-bottom:6px}.vapi-banner p{font-size:.85em;opacity:.8}
+        .consent-box{background:#f9fafb;border:1px solid #e0e0e0;border-radius:var(--radius);padding:14px;margin:16px 0}
+        .consent-box label{display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:.82em;color:#555;line-height:1.5}
+        .consent-box input[type=checkbox]{width:18px;height:18px;margin-top:2px;flex-shrink:0;accent-color:var(--gold)}
+        @media(max-width:500px){.option-grid{grid-template-columns:1fr}.hero{padding:32px 16px 28px}}
+    </style>
+</head>
+<body>
+<div class="hero">
+    <div class="hero-badge">Free Instant Estimate</div>
+    <h1>ADA <span>Accessibility</span> Estimator</h1>
+    <p>Marchese Concrete Couture — Veteran Owned & Operated</p>
+    <p>Answer a few questions and get a personalized estimate in under 60 seconds.</p>
+    <div class="hero-trust"><span>Licensed & Insured</span><span>ADA Compliant Work</span><span>NE Ohio</span></div>
+</div>
+<div class="progress-wrap" id="progressWrap">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:20%"></div></div>
+    <div class="progress-label" id="progressLabel">Step 1 of 5</div>
+</div>
+<div class="container">
+
+    <!-- STEP 1: Work Type -->
+    <div class="step active" id="step1">
+        <h2>What ADA work do you need?</h2>
+        <p class="sub">Select the primary service you're looking for.</p>
+        <div class="option-grid">
+            <div class="option-card" onclick="pick(1,'workType','ramp',this)"><div class="icon">♿</div><div class="label">Wheelchair Ramp</div><div class="desc">ADA-compliant entry ramp</div></div>
+            <div class="option-card" onclick="pick(1,'workType','curb_cut',this)"><div class="icon">🚶</div><div class="label">Curb Cut / Curb Ramp</div><div class="desc">Sidewalk curb transitions</div></div>
+            <div class="option-card" onclick="pick(1,'workType','sidewalk',this)"><div class="icon">🛤️</div><div class="label">Accessible Sidewalk</div><div class="desc">Smooth, compliant walkway</div></div>
+            <div class="option-card" onclick="pick(1,'workType','parking',this)"><div class="icon">🅿️</div><div class="label">Accessible Parking</div><div class="desc">ADA parking pad & markings</div></div>
+            <div class="option-card option-full" onclick="pick(1,'workType','full',this)"><div class="icon">🏗️</div><div class="label">Full Accessibility Package</div><div class="desc">Ramp + walkway + curb cuts — full property compliance</div></div>
+        </div>
+    </div>
+
+    <!-- STEP 2: Property Type -->
+    <div class="step" id="step2">
+        <h2>What type of property?</h2>
+        <p class="sub">This helps us estimate the scope and any special requirements.</p>
+        <div class="option-grid">
+            <div class="option-card" onclick="pick(2,'propertyType','residential',this)"><div class="icon">🏠</div><div class="label">Residential</div><div class="desc">Single family home</div></div>
+            <div class="option-card" onclick="pick(2,'propertyType','commercial',this)"><div class="icon">🏢</div><div class="label">Commercial</div><div class="desc">Business or multi-unit</div></div>
+            <div class="option-card" onclick="pick(2,'propertyType','government',this)"><div class="icon">🏛️</div><div class="label">Government / Public</div><div class="desc">Municipality or public facility</div></div>
+            <div class="option-card" onclick="pick(2,'propertyType','veteran',this)"><div class="icon">🎖️</div><div class="label">Veteran's Home</div><div class="desc">Special veteran assistance available</div></div>
+        </div>
+    </div>
+
+    <!-- STEP 3: Add-Ons -->
+    <div class="step" id="step3">
+        <h2>Additional requirements</h2>
+        <p class="sub">Select everything that applies to your project.</p>
+        <div class="check-grid">
+            <div class="check-item" data-addon="handrails" onclick="toggleAddon(this)"><div class="checkbox"></div><div class="text">Handrails (both sides) <span class="price">— $850/set</span></div></div>
+            <div class="check-item" data-addon="truncated" onclick="toggleAddon(this)"><div class="checkbox"></div><div class="text">Truncated Dome Detectable Warnings <span class="price">— $420</span></div></div>
+            <div class="check-item" data-addon="drainage" onclick="toggleAddon(this)"><div class="checkbox"></div><div class="text">Drainage & Grading <span class="price">— $650</span></div></div>
+            <div class="check-item" data-addon="permits" onclick="toggleAddon(this)"><div class="checkbox"></div><div class="text">Permits & ADA Compliance Documentation <span class="price">— $198</span></div></div>
+            <div class="check-item" data-addon="demo" onclick="toggleAddon(this)"><div class="checkbox"></div><div class="text">Demolition of Existing Structure <span class="price">— $3.50/sqft</span></div></div>
+            <div class="check-item" data-addon="access" onclick="toggleAddon(this)"><div class="checkbox"></div><div class="text">Difficult Site Access <span class="price">— $772</span></div></div>
+        </div>
+        <div class="btn-row">
+            <button class="btn btn-back" onclick="goBack(3)">Back</button>
+            <button class="btn btn-next" onclick="goNext(3)">Continue</button>
+        </div>
+    </div>
+
+    <!-- STEP 4: Contact + Consent -->
+    <div class="step" id="step4">
+        <h2>Almost done! Your contact info</h2>
+        <p class="sub">We need this to send your estimate and schedule your free site assessment.</p>
+        <div class="input-group"><label class="required">Full Name</label><input type="text" id="leadName" placeholder="John Smith"></div>
+        <div class="input-group"><label class="required">Phone Number</label><input type="tel" id="leadPhone" placeholder="(330) 555-1234"></div>
+        <div class="input-group"><label class="required">Email Address</label><input type="email" id="leadEmail" placeholder="john@email.com"></div>
+        <div class="input-group"><label>Property Address</label><input type="text" id="leadAddress" placeholder="123 Main St, Niles OH 44446"></div>
+        <div class="input-group"><label>Additional details about your project</label><textarea id="leadNotes" rows="3" placeholder="Tell us about your accessibility needs..."></textarea></div>
+        <div class="consent-box"><label><input type="checkbox" id="consentSms"> I consent to receive text messages (SMS) from Marchese Concrete Couture regarding my estimate. Reply STOP to opt out.</label></div>
+        <div class="consent-box"><label><input type="checkbox" id="consentEmail"> I consent to receive emails from Marchese Concrete Couture including my estimate details.</label></div>
+        <div class="consent-box"><label><input type="checkbox" id="consentCall"> I consent to receive phone calls from Marchese Concrete Couture regarding my ADA project.</label></div>
+        <div class="btn-row">
+            <button class="btn btn-back" onclick="goBack(4)">Back</button>
+            <button class="btn btn-next" onclick="calculateAndSubmit()">Get My Estimate</button>
+        </div>
+    </div>
+
+    <!-- STEP 5: Result -->
+    <div class="step" id="step5">
+        <div class="result-card">
+            <div class="success-screen"><div class="checkmark">✓</div><h2>Your Estimate Is Ready!</h2><p>We've noted your ADA project details and will be in touch shortly.</p></div>
+            <div class="price-label">Your Estimated Investment</div>
+            <div class="price" id="priceDisplay">$0,000</div>
+            <div class="price-note">Final price confirmed during your free on-site assessment.</div>
+            <div class="breakdown" id="breakdownArea"></div>
+            <div class="divider"></div>
+            <div class="action-cards">
+                <div class="action-card"><div class="ac-icon">📅</div><h3>Book Your Free Site Assessment</h3><p>An ADA compliance specialist will visit your property and provide a detailed compliance plan.</p><a href="https://calendly.com/nrmdevelopersllc/30min" target="_blank" class="btn btn-green" style="width:100%;display:block;text-align:center;text-decoration:none;">Book Assessment Now</a></div>
+                <div class="action-card"><div class="ac-icon">📞</div><h3>Talk to a Specialist</h3><p>Have questions about ADA requirements or funding options for veterans? We're here to help.</p><button class="btn btn-blue" onclick="requestVapiCall()" style="width:100%">Request a Call Back</button></div>
+            </div>
+            <div class="vapi-banner"><h3>📱 Check Your Phone</h3><p>We'll send your estimate and follow up with a call from our team shortly.</p></div>
+            <p style="font-size:.8em;color:#999;margin-top:20px;text-align:center;">Marchese Concrete Couture | Veteran Owned & Operated | Northeast Ohio<br><a href="https://www.marchesesconcrete.com" style="color:var(--gold)">www.marchesesconcrete.com</a></p>
+        </div>
+    </div>
+</div>
+<script>
+let D={workType:null,propertyType:null,addons:new Set()};let currentStep=1;const TOTAL_STEPS=5;
+const WORK_BASE={ramp:3200,curb_cut:1800,sidewalk:4500,parking:3800,full:9500};
+const WORK_LABEL={ramp:'Wheelchair Ramp',curb_cut:'Curb Cut / Curb Ramp',sidewalk:'Accessible Sidewalk',parking:'Accessible Parking',full:'Full Accessibility Package'};
+const PROP_MULT={residential:1.0,commercial:1.15,government:1.2,veteran:1.0};
+const GHL_API='https://services.leadconnectorhq.com',GHL_KEY='pit-31190290-b30e-4675-b3e6-37c44e2b7af4',GHL_LOC='wIDxu1QK0bPNCWCgRuVD';
+const VAPI_KEY='1eb7503f-223a-468a-96f8-3e411d4f3a42',VAPI_PHONE_ID='1695a89c-fd2d-46e3-a8d9-dc0579498f8c',VAPI_ASST_ID='ed58f8ab-0c3b-42fc-9bce-43d09594136f';
+const DISCORD_VICTORY='https://discordapp.com/api/webhooks/1471968463353286790/Z1vLYKToRBNz-WCzklumbpRRBURcIkB3VVGZsvf61LZzdxg7TjK1j6qq7I5QfrNdXnc5';
+
+function pick(step,field,value,el){D[field]=value;el.parentElement.querySelectorAll('.option-card').forEach(c=>c.classList.remove('selected'));el.classList.add('selected');setTimeout(()=>goNext(step),300);}
+function toggleAddon(el){const a=el.dataset.addon;el.classList.toggle('checked');D.addons.has(a)?D.addons.delete(a):D.addons.add(a);}
+function goNext(from){document.getElementById('step'+from).classList.remove('active');currentStep=from+1;document.getElementById('step'+currentStep).classList.add('active');updateProgress();window.scrollTo({top:0,behavior:'smooth'});}
+function goBack(from){document.getElementById('step'+from).classList.remove('active');currentStep=from-1;document.getElementById('step'+currentStep).classList.add('active');updateProgress();}
+function updateProgress(){const pct=Math.min((currentStep/TOTAL_STEPS)*100,100);document.getElementById('progressFill').style.width=pct+'%';document.getElementById('progressLabel').textContent='Step '+Math.min(currentStep,TOTAL_STEPS)+' of '+TOTAL_STEPS;}
+function fmt(n){return '$'+Math.round(n).toLocaleString();}
+
+function calculateAndSubmit(){
+    const name=document.getElementById('leadName').value.trim(),phone=document.getElementById('leadPhone').value.trim(),email=document.getElementById('leadEmail').value.trim(),address=document.getElementById('leadAddress').value.trim(),notes=document.getElementById('leadNotes').value.trim();
+    const cSms=document.getElementById('consentSms').checked,cEmail=document.getElementById('consentEmail').checked,cCall=document.getElementById('consentCall').checked;
+    if(!name||!phone||!email){alert('Please fill in your name, phone, and email.');return;}
+    if(!cSms&&!cEmail&&!cCall){alert('Please provide at least one consent option.');return;}
+    D.name=name;D.phone=phone;D.email=email;D.address=address;D.notes=notes;D.cSms=cSms;D.cEmail=cEmail;D.cCall=cCall;
+    let base=(WORK_BASE[D.workType]||3200)*(PROP_MULT[D.propertyType]||1.0);
+    let handrails=D.addons.has('handrails')?850:0;
+    let truncated=D.addons.has('truncated')?420:0;
+    let drainage=D.addons.has('drainage')?650:0;
+    let permits=D.addons.has('permits')?198:0;
+    let demo=D.addons.has('demo')?500:0;
+    let access=D.addons.has('access')?772:0;
+    let total=base+handrails+truncated+drainage+permits+demo+access;
+    D.estimateDisplay=fmt(total);D.total=total;
+    document.getElementById('priceDisplay').textContent=D.estimateDisplay;
+    let html='<div class="row"><span class="label">Service</span><span class="value">'+(WORK_LABEL[D.workType]||D.workType)+'</span></div>';
+    html+='<div class="row"><span class="label">Property Type</span><span class="value">'+D.propertyType+'</span></div>';
+    html+='<div class="row"><span class="label">Base Project</span><span class="value">'+fmt(base)+'</span></div>';
+    if(handrails)html+='<div class="row"><span class="label">Handrails</span><span class="value">'+fmt(handrails)+'</span></div>';
+    if(truncated)html+='<div class="row"><span class="label">Detectable Warnings</span><span class="value">'+fmt(truncated)+'</span></div>';
+    if(drainage)html+='<div class="row"><span class="label">Drainage</span><span class="value">'+fmt(drainage)+'</span></div>';
+    if(permits)html+='<div class="row"><span class="label">Permits & Docs</span><span class="value">'+fmt(permits)+'</span></div>';
+    if(demo)html+='<div class="row"><span class="label">Demolition</span><span class="value">'+fmt(demo)+'</span></div>';
+    if(access)html+='<div class="row"><span class="label">Difficult Access</span><span class="value">'+fmt(access)+'</span></div>';
+    html+='<div class="row total"><span class="label">Total Estimate</span><span class="value">'+D.estimateDisplay+'</span></div>';
+    document.getElementById('breakdownArea').innerHTML=html;
+    document.getElementById('step4').classList.remove('active');currentStep=5;document.getElementById('step5').classList.add('active');document.getElementById('progressWrap').style.display='none';window.scrollTo({top:0,behavior:'smooth'});
+    sendToGHL();
+}
+function sendToGHL(){
+    const dnd={};if(!D.cSms)dnd.SMS={status:'active',message:'No SMS consent',code:'No consent'};if(!D.cEmail)dnd.Email={status:'active',message:'No email consent',code:'No consent'};if(!D.cCall)dnd.Call={status:'active',message:'No call consent',code:'No consent'};
+    const payload={firstName:D.name.split(' ')[0],lastName:D.name.split(' ').slice(1).join(' ')||'',email:D.email,phone:D.phone,address1:D.address,tags:['ada-estimator','ada-lead'],source:'ADA Estimator',locationId:GHL_LOC,customField:{service_type:'ADA Accessibility',quote_amount:Math.round(D.total),lead_source:'ADA Estimator',message:'Work: '+D.workType+' | Property: '+D.propertyType+' | Add-ons: '+[...D.addons].join(',')+' | Notes: '+(D.notes||'None')}};
+    if(Object.keys(dnd).length>0)payload.dndSettings=dnd;
+    fetch(GHL_API+'/contacts/',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+GHL_KEY,'Version':'2021-07-28'},body:JSON.stringify(payload)}).then(r=>r.json()).then(d=>{D.ghlId=d.contact?d.contact.id:null;triggerVapiCall(D.ghlId);fetch(DISCORD_VICTORY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({content:'♿ **NEW ADA LEAD** | '+D.name+' | '+D.phone+' | '+D.estimateDisplay+' | '+D.workType})}).catch(()=>{});}).catch(e=>console.warn('GHL:',e));
+}
+function triggerVapiCall(contactId){if(!D.phone)return;const phone='+1'+D.phone.replace(/\D/g,'').slice(-10);fetch('https://api.vapi.ai/call',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+VAPI_KEY},body:JSON.stringify({assistantId:VAPI_ASST_ID,phoneNumberId:VAPI_PHONE_ID,customer:{number:phone,name:D.name},assistantOverrides:{variableValues:{leadName:D.name,service:'ADA accessibility',address:D.address||'',estimateMin:String(D.total),estimateMax:String(D.total),contactId:contactId||''}},metadata:{contactId,source:'ada-estimator'}})}).catch(e=>console.warn('VAPI:',e));}
+function requestVapiCall(){const btn=event.target;btn.textContent='Calling you now...';btn.disabled=true;btn.style.opacity='.7';triggerVapiCall(D.ghlId||null);setTimeout(()=>{btn.textContent='Call initiated! Check your phone.';btn.style.background='linear-gradient(135deg,#16a34a,#22c55e)';},1500);}
+</script>
+</body>
+</html>

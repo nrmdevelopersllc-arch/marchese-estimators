@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concrete Estimator | Marchese Concrete Couture</title>
+    <meta name="description" content="Get an instant concrete estimate and book your free consultation. Veteran Owned & Operated. Serving Northeast Ohio.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4a44a;
+            --gold-light: #f0d48a;
+            --gold-dark: #b8872e;
+            --navy: #1a2332;
+            --navy-light: #243044;
+            --charcoal: #2c2c2c;
+            --white: #ffffff;
+            --light-gray: #f4f6f8;
+            --green: #22c55e;
+            --green-dark: #16a34a;
+            --red: #e74c3c;
+            --blue: #3b82f6;
+            --radius: 12px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--light-gray);
+            min-height: 100vh;
+            color: var(--charcoal);
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, #2a3a52 100%);
+            color: var(--white);
+            padding: 44px 20px 36px;
+            text-align: center;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(212,164,74,0.15);
+            border: 1px solid rgba(212,164,74,0.3);
+            color: var(--gold);
+            font-size: 0.7em; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+            padding: 5px 16px; border-radius: 20px; margin-bottom: 14px;
+        }
+        .hero h1 { font-family: 'Montserrat', sans-serif; font-size: clamp(1.6em,5vw,2.6em); font-weight: 900; line-height: 1.15; margin-bottom: 10px; }
+        .hero h1 span { color: var(--gold); }
+        .hero p { font-size: 1em; opacity: 0.8; max-width: 500px; margin: 0 auto 16px; line-height: 1.5; }
+        .hero-trust { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; font-size: 0.85em; opacity: 0.7; }
+        .hero-trust span::before { content: "\2713 "; color: var(--gold); font-weight: 700; }
+
+        /* ========== PROGRESS ========== */
+        .progress-wrap { background: var(--white); padding: 16px 20px; border-bottom: 1px solid #e0e0e0; position: sticky; top: 0; z-index: 100; }
+        .progress-bar { height: 6px; background: #e0e0e0; border-radius: 3px; overflow: hidden; margin-bottom: 8px; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--gold-dark), var(--gold)); border-radius: 3px; transition: width 0.4s ease; }
+        .progress-label { font-size: 0.8em; color: #888; text-align: center; }
+
+        /* ========== CONTAINER ========== */
+        .container { max-width: 640px; margin: 0 auto; padding: 24px 16px 40px; }
+
+        /* ========== STEPS ========== */
+        .step { display: none; }
+        .step.active { display: block; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .step h2 { font-family: 'Montserrat', sans-serif; font-size: 1.4em; font-weight: 800; margin-bottom: 6px; color: var(--navy); }
+        .step p.sub { color: #666; margin-bottom: 20px; font-size: 0.95em; }
+
+        /* ========== OPTION CARDS ========== */
+        .option-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+        .option-card { background: var(--white); border: 2px solid #e0e0e0; border-radius: var(--radius); padding: 18px 14px; text-align: center; cursor: pointer; transition: all 0.2s; }
+        .option-card:hover { border-color: var(--gold); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .option-card.selected { border-color: var(--gold); background: rgba(212,164,74,0.06); box-shadow: 0 0 0 3px rgba(212,164,74,0.15); }
+        .option-card .icon { font-size: 2em; margin-bottom: 8px; }
+        .option-card .label { font-weight: 700; font-size: 0.9em; color: var(--navy); }
+        .option-card .desc { font-size: 0.78em; color: #888; margin-top: 4px; }
+        .option-full { grid-column: 1 / -1; }
+        .option-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+
+        /* ========== INPUT GROUPS ========== */
+        .input-group { margin-bottom: 16px; }
+        .input-group label { display: block; font-weight: 600; margin-bottom: 6px; color: var(--navy); font-size: 0.95em; }
+        .input-group input, .input-group select, .input-group textarea { width: 100%; padding: 14px 16px; border: 2px solid #e0e0e0; border-radius: var(--radius); font-size: 1em; font-family: inherit; transition: border-color 0.2s; }
+        .input-group input:focus, .input-group select:focus, .input-group textarea:focus { outline: none; border-color: var(--gold); }
+        .input-group .required::after { content: " *"; color: var(--red); }
+
+        .sqft-input-wrap { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+        .sqft-input-wrap input { flex: 1; padding: 16px; border: 2px solid #e0e0e0; border-radius: var(--radius); font-size: 1.3em; font-weight: 700; text-align: center; color: var(--navy); }
+        .sqft-input-wrap input:focus { border-color: var(--gold); outline: none; }
+        .sqft-input-wrap .unit { font-weight: 700; color: #666; font-size: 1em; white-space: nowrap; }
+
+        .dim-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+        .dim-inputs input { padding: 16px; border: 2px solid #e0e0e0; border-radius: var(--radius); font-size: 1.1em; font-weight: 700; text-align: center; color: var(--navy); }
+        .dim-inputs input:focus { border-color: var(--gold); outline: none; }
+        .dim-label { font-size: 0.8em; color: #888; text-align: center; margin-top: -8px; margin-bottom: 16px; }
+
+        .helper-box { background: rgba(212,164,74,0.08); border: 1px solid rgba(212,164,74,0.2); border-radius: var(--radius); padding: 14px; margin-bottom: 20px; }
+        .helper-box p { font-size: 0.85em; color: #555; line-height: 1.5; }
+        .helper-box strong { color: var(--navy); }
+        .included-note { background: rgba(34,197,94,0.08); border: 1px solid rgba(34,197,94,0.2); border-radius: var(--radius); padding: 12px 16px; font-size: 0.85em; color: #16a34a; margin-bottom: 20px; line-height: 1.5; }
+
+        /* ========== TOGGLE ========== */
+        .mode-toggle { display: flex; gap: 8px; margin-bottom: 16px; }
+        .mode-btn { flex: 1; padding: 12px; background: var(--white); border: 2px solid #e0e0e0; border-radius: var(--radius); font-size: 0.9em; font-weight: 600; cursor: pointer; transition: all 0.2s; font-family: inherit; text-align: center; color: #666; }
+        .mode-btn:hover { border-color: var(--gold); color: var(--navy); }
+        .mode-btn.active { border-color: var(--gold); background: rgba(212,164,74,0.06); color: var(--gold-dark); box-shadow: 0 0 0 3px rgba(212,164,74,0.1); }
+
+        /* ========== CHECKBOXES ========== */
+        .check-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 20px; }
+        .check-item { display: flex; align-items: center; gap: 12px; background: var(--white); border: 2px solid #e0e0e0; border-radius: var(--radius); padding: 14px 16px; cursor: pointer; transition: all 0.2s; }
+        .check-item:hover { border-color: var(--gold); }
+        .check-item.checked { border-color: var(--gold); background: rgba(212,164,74,0.06); }
+        .check-item .checkbox { width: 22px; height: 22px; border: 2px solid #ccc; border-radius: 5px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.2s; font-size: 0.8em; }
+        .check-item.checked .checkbox { background: var(--gold); border-color: var(--gold); color: white; }
+        .check-item .text { font-weight: 600; font-size: 0.95em; }
+        .check-item .text .price { font-weight: 400; color: #888; font-size: 0.88em; }
+        .check-item.highlight { border-color: rgba(212,164,74,0.4); background: rgba(212,164,74,0.03); }
+        .addon-notice { font-size: 0.82em; color: var(--gold-dark); padding: 6px 16px; margin-top: -6px; margin-bottom: 10px; }
+
+        /* ========== BUTTONS ========== */
+        .btn-row { display: flex; gap: 12px; margin-top: 24px; }
+        .btn { flex: 1; padding: 16px; border: none; border-radius: var(--radius); font-size: 1em; font-weight: 700; cursor: pointer; transition: all 0.2s; font-family: inherit; }
+        .btn-back { background: #e8e8e8; color: #555; }
+        .btn-next { background: linear-gradient(135deg, var(--gold-dark), var(--gold)); color: var(--white); box-shadow: 0 4px 14px rgba(212,164,74,0.3); }
+        .btn-next:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(212,164,74,0.4); }
+        .btn-next:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+        .btn-green { background: linear-gradient(135deg, var(--green-dark), var(--green)); color: var(--white); box-shadow: 0 4px 14px rgba(34,197,94,0.3); }
+        .btn-green:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(34,197,94,0.4); }
+        .btn-blue { background: linear-gradient(135deg, #2563eb, var(--blue)); color: var(--white); box-shadow: 0 4px 14px rgba(59,130,246,0.3); }
+
+        /* ========== RESULT ========== */
+        .result-card { background: var(--white); border-radius: 16px; padding: 32px 24px; box-shadow: 0 4px 24px rgba(0,0,0,0.08); text-align: center; }
+        .success-screen { text-align: center; padding: 20px 0; }
+        .success-screen .checkmark { width: 80px; height: 80px; background: var(--green); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 2.5em; color: white; }
+        .success-screen h2 { font-family: 'Montserrat', sans-serif; color: var(--navy); margin-bottom: 10px; }
+        .success-screen p { color: #666; line-height: 1.6; }
+
+        .price-label { font-size: 0.85em; color: #888; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+        .price { font-family: 'Montserrat', sans-serif; font-size: 2.4em; font-weight: 900; color: var(--navy); margin-bottom: 4px; }
+        .price-note { font-size: 0.85em; color: #888; margin-bottom: 24px; }
+        .breakdown { text-align: left; border-top: 1px solid #eee; padding-top: 18px; margin-top: 8px; }
+        .breakdown .row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 0.9em; }
+        .breakdown .row .label { color: #666; }
+        .breakdown .row .value { font-weight: 600; color: var(--navy); }
+        .breakdown .row.total { border-top: 2px solid var(--gold); padding-top: 14px; margin-top: 8px; font-size: 1.05em; }
+        .breakdown .row.total .label { color: var(--navy); font-weight: 700; }
+        .breakdown .row.total .value { color: var(--gold-dark); font-weight: 800; font-size: 1.1em; }
+        .divider { height: 1px; background: #eee; margin: 20px 0; }
+
+        .action-cards { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 24px 0; text-align: left; }
+        .action-card { background: var(--white); border: 2px solid #e0e0e0; border-radius: var(--radius); padding: 20px; transition: all 0.2s; }
+        .action-card:hover { border-color: var(--gold); box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+        .action-card .ac-icon { font-size: 1.8em; margin-bottom: 8px; }
+        .action-card h3 { font-family: 'Montserrat', sans-serif; font-size: 1em; color: var(--navy); margin-bottom: 4px; }
+        .action-card p { font-size: 0.85em; color: #888; margin-bottom: 12px; line-height: 1.4; }
+
+        .vapi-banner { background: linear-gradient(135deg, var(--navy), var(--navy-light)); color: white; border-radius: var(--radius); padding: 20px; margin: 20px 0; text-align: center; }
+        .vapi-banner h3 { font-family: 'Montserrat', sans-serif; margin-bottom: 6px; }
+        .vapi-banner p { font-size: 0.85em; opacity: 0.8; margin-bottom: 14px; }
+
+        .consent-box { background: #f9fafb; border: 1px solid #e0e0e0; border-radius: var(--radius); padding: 14px; margin: 16px 0; }
+        .consent-box label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-size: 0.82em; color: #555; line-height: 1.5; }
+        .consent-box input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; accent-color: var(--gold); }
+
+        .sqft-live { text-align: center; font-size: 0.95em; color: var(--navy); font-weight: 600; margin-bottom: 16px; }
+        .sqft-live .highlight { color: var(--gold-dark); font-size: 1.2em; }
+
+        @media (max-width: 500px) { .option-grid, .option-grid-3 { grid-template-columns: 1fr; } .hero { padding: 32px 16px 28px; } .dim-inputs { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-badge">Free Instant Estimate</div>
+    <h1><span>Concrete</span> Estimator</h1>
+    <p>Marchese Concrete Couture — Veteran Owned & Operated</p>
+    <p>Answer a few questions and get a personalized estimate in under 60 seconds.</p>
+    <div class="hero-trust">
+        <span>Licensed & Insured</span>
+        <span>Veteran Owned</span>
+        <span>NE Ohio</span>
+    </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-wrap" id="progressWrap">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:14%"></div></div>
+    <div class="progress-label" id="progressLabel">Step 1 of 7</div>
+</div>
+
+<div class="container">
+
+    <!-- STEP 1: Job Type -->
+    <div class="step active" id="step1">
+        <h2>What type of concrete work?</h2>
+        <p class="sub">Select the service that best fits your project.</p>
+        <div class="option-grid">
+            <div class="option-card" onclick="pickJob(1,'driveway',this)">
+                <div class="icon">🚗</div>
+                <div class="label">Driveway</div>
+                <div class="desc">New install or replacement</div>
+            </div>
+            <div class="option-card" onclick="pickJob(1,'patio',this)">
+                <div class="icon">🏡</div>
+                <div class="label">Patio</div>
+                <div class="desc">Outdoor living space</div>
+            </div>
+            <div class="option-card" onclick="pickJob(1,'garage',this)">
+                <div class="icon">🏠</div>
+                <div class="label">Garage Floor</div>
+                <div class="desc">Durable floor systems</div>
+            </div>
+            <div class="option-card" onclick="pickJob(1,'sidewalk',this)">
+                <div class="icon">🚶</div>
+                <div class="label">Walkway / Sidewalk</div>
+                <div class="desc">Paths & pedestrian</div>
+            </div>
+            <div class="option-card" onclick="pickJob(1,'foundation',this)">
+                <div class="icon">🏗️</div>
+                <div class="label">Foundation</div>
+                <div class="desc">Structural slabs</div>
+            </div>
+            <div class="option-card" onclick="pickJob(1,'decorative',this)">
+                <div class="icon">✨</div>
+                <div class="label">Decorative / Stamped</div>
+                <div class="desc">Custom patterns & color</div>
+            </div>
+            <div class="option-card option-full" onclick="pickJob(1,'repair',this)">
+                <div class="icon">🔧</div>
+                <div class="label">Repairs & Restoration</div>
+                <div class="desc">Crack repair, resurfacing, restoration</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STEP 2: Slab Thickness -->
+    <div class="step" id="step2">
+        <h2>What slab thickness?</h2>
+        <p class="sub">Thicker slabs handle heavier loads. 4" is standard for most residential.</p>
+        <div class="option-grid-3">
+            <div class="option-card" onclick="pickSlab(2,'4inch',this)">
+                <div class="icon">4"</div>
+                <div class="label">$6.50/sqft</div>
+                <div class="desc">Standard residential</div>
+            </div>
+            <div class="option-card" onclick="pickSlab(2,'5inch',this)">
+                <div class="icon">5"</div>
+                <div class="label">$7.50/sqft</div>
+                <div class="desc">Heavy duty</div>
+            </div>
+            <div class="option-card" onclick="pickSlab(2,'6inch',this)">
+                <div class="icon">6"</div>
+                <div class="label">$8.50/sqft</div>
+                <div class="desc">Commercial / structural</div>
+            </div>
+        </div>
+        <div class="included-note">
+            ✅ <strong>Base price includes:</strong> concrete, wire mesh reinforcement, standard broom finish, and labor.
+        </div>
+        <div class="btn-row">
+            <button class="btn btn-back" onclick="goBack(2)">Back</button>
+        </div>
+    </div>
+
+    <!-- STEP 3: Square Footage -->
+    <div class="step" id="step3">
+        <h2>How big is the project?</h2>
+        <p class="sub">Enter the total area or use length × width.</p>
+
+        <div class="mode-toggle">
+            <button class="mode-btn active" id="modeDirectBtn" onclick="setMode('direct')">📐 Enter Square Feet</button>
+            <button class="mode-btn" id="modeDimBtn" onclick="setMode('dimensions')">📏 Enter L × W</button>
+        </div>
+
+        <!-- Direct sqft -->
+        <div id="directMode">
+            <div class="sqft-input-wrap">
+                <input type="number" id="directSqft" min="1" max="10000" placeholder="400" oninput="onSqftChange()">
+                <div class="unit">square feet</div>
+            </div>
+        </div>
+
+        <!-- Dimensions -->
+        <div id="dimMode" style="display:none">
+            <div class="dim-inputs">
+                <input type="number" id="dimLength" min="1" placeholder="Length (ft)" oninput="onDimChange()">
+                <input type="number" id="dimWidth" min="1" placeholder="Width (ft)" oninput="onDimChange()">
+            </div>
+            <div class="dim-label">Length × Width = area</div>
+        </div>
+
+        <div class="sqft-live" id="sqftLive"></div>
+
+        <div class="helper-box">
+            <p><strong>Quick reference:</strong> Single-car driveway ≈ 200-400 sqft. Double-car ≈ 400-800 sqft. Average patio ≈ 200-500 sqft. Sidewalk ≈ 100-300 sqft. 2-car garage ≈ 400-500 sqft.</p>
+        </div>
+
+        <div class="btn-row">
+            <button class="btn btn-back" onclick="goBack(3)">Back</button>
+            <button class="btn btn-next" id="btn3" onclick="goNext(3)" disabled>Continue</button>
+        </div>
+    </div>
+
+    <!-- STEP 4: Work Type -->
+    <div class="step" id="step4">
+        <h2>New install or replace existing?</h2>
+        <p class="sub">If there's existing concrete, we'll need to remove it first.</p>
+        <div class="option-grid">
+            <div class="option-card" onclick="pickWork(4,'new',this)">
+                <div class="icon">🆕</div>
+                <div class="label">New Installation</div>
+                <div class="desc">Pouring on prepared ground</div>
+            </div>
+            <div class="option-card" onclick="pickWork(4,'remove-replace',this)">
+                <div class="icon">🔄</div>
+                <div class="label">Remove & Replace</div>
+                <div class="desc">Demolish old + pour new (+$3.50/sqft)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STEP 5: Add-Ons -->
+    <div class="step" id="step5">
+        <h2>Select add-ons & options</h2>
+        <p class="sub">Customize your project. All items are optional.</p>
+
+        <div class="check-grid">
+            <div class="check-item" data-addon="stone" onclick="toggleAddon(this)">
+                <div class="checkbox"></div>
+                <div class="text">Stone Base & Subbase Recompaction <span class="price">— $1.75/sqft</span></div>
+            </div>
+            <div class="check-item" data-addon="rebar" onclick="toggleAddon(this)">
+                <div class="checkbox"></div>
+                <div class="text">Rebar (#4 Grid) <span class="price">— $2.25/sqft</span></div>
+            </div>
+            <div class="check-item" data-addon="dual" onclick="toggleAddon(this)">
+                <div class="checkbox"></div>
+                <div class="text">Dual Reinforcement Upgrade <span class="price">— $1.85/sqft</span></div>
+            </div>
+            <div class="check-item" data-addon="vapor" id="vaporItem" onclick="toggleAddon(this)">
+                <div class="checkbox"></div>
+                <div class="text">Vapor Barrier (Garage/Interior) <span class="price">— $0.50/sqft</span></div>
+            </div>
+            <div class="check-item highlight" data-addon="decorative" onclick="toggleAddon(this)">
+                <div class="checkbox"></div>
+                <div class="text">✨ Decorative / Stamped Upcharge <span class="price">— $6.50/sqft</span></div>
+            </div>
+            <div id="decNotice" class="addon-notice" style="display:none">⚠️ Decorative requires the Cleaning & Sealing Maintenance Program ($495/yr).</div>
+            <div class="check-item" data-addon="cleanseal" onclick="toggleAddon(this)">
+                <div class="checkbox"></div>
+                <div class="text">🧹 Cleaning & Sealing Program <span class="price">— $495/year</span></div>
+            </div>
+            <div class="check-item" data-addon="permits" onclick="toggleAddon(this)">
+                <div class="checkbox"></div>
+                <div class="text">Permits & Expenses <span class="price">— $198</span></div>
+            </div>
+            <div class="check-item" data-addon="slope" onclick="toggleAddon(this)">
+                <div class="checkbox"></div>
+                <div class="text">Slope / Grade Work <span class="price">— $450</span></div>
+            </div>
+            <div class="check-item" data-addon="access" onclick="toggleAddon(this)">
+                <div class="checkbox"></div>
+                <div class="text">Difficult Access (Backyard/Side Yard) <span class="price">— $772</span></div>
+            </div>
+            <div class="check-item" data-addon="winter" onclick="toggleAddon(this)">
+                <div class="checkbox"></div>
+                <div class="text">Winter Protection <span class="price">— $875</span></div>
+            </div>
+        </div>
+
+        <div class="btn-row">
+            <button class="btn btn-back" onclick="goBack(5)">Back</button>
+            <button class="btn btn-next" onclick="goNext(5)">Continue</button>
+        </div>
+    </div>
+
+    <!-- STEP 6: Contact + Consent -->
+    <div class="step" id="step6">
+        <h2>Almost done! Your contact info</h2>
+        <p class="sub">We need this to send your estimate and schedule your free consultation.</p>
+        <div class="input-group">
+            <label class="required">Full Name</label>
+            <input type="text" id="leadName" placeholder="John Smith">
+        </div>
+        <div class="input-group">
+            <label class="required">Phone Number</label>
+            <input type="tel" id="leadPhone" placeholder="(330) 555-1234">
+        </div>
+        <div class="input-group">
+            <label class="required">Email Address</label>
+            <input type="email" id="leadEmail" placeholder="john@email.com">
+        </div>
+        <div class="input-group">
+            <label>Property Address</label>
+            <input type="text" id="leadAddress" placeholder="123 Main St, Niles OH 44446">
+        </div>
+        <div class="input-group">
+            <label>Anything else we should know?</label>
+            <textarea id="leadNotes" rows="3" placeholder="Tell us about your project..."></textarea>
+        </div>
+
+        <div class="consent-box">
+            <label>
+                <input type="checkbox" id="consentSms">
+                I consent to receive text messages (SMS) from Marchese Concrete Couture regarding my estimate and consultation. Message and data rates may apply. Reply STOP to opt out.
+            </label>
+        </div>
+        <div class="consent-box">
+            <label>
+                <input type="checkbox" id="consentEmail">
+                I consent to receive emails from Marchese Concrete Couture including my estimate details and appointment confirmations.
+            </label>
+        </div>
+        <div class="consent-box">
+            <label>
+                <input type="checkbox" id="consentCall">
+                I consent to receive phone calls from Marchese Concrete Couture, including automated calls, regarding my concrete inquiry.
+            </label>
+        </div>
+
+        <div class="btn-row">
+            <button class="btn btn-back" onclick="goBack(6)">Back</button>
+            <button class="btn btn-next" onclick="calculateAndSubmit()">Get My Estimate</button>
+        </div>
+    </div>
+
+    <!-- STEP 7: Result -->
+    <div class="step" id="step7">
+        <div class="result-card">
+            <div class="success-screen">
+                <div class="checkmark">✓</div>
+                <h2>Your Estimate Is Ready!</h2>
+                <p>We've emailed and texted your estimate details.</p>
+            </div>
+
+            <div class="price-label">Your Estimated Investment</div>
+            <div class="price" id="priceDisplay">$0,000</div>
+            <div class="price-note">Final price confirmed during your free on-site consultation.</div>
+
+            <div class="breakdown" id="breakdownArea"></div>
+
+            <div class="divider"></div>
+
+            <div class="action-cards">
+                <div class="action-card">
+                    <div class="ac-icon">📅</div>
+                    <h3>Book Your Free Consultation</h3>
+                    <p>Pick a time that works. A concrete specialist will visit your home, assess the site, and confirm your exact price.</p>
+                    <a href="https://calendly.com/nrmdevelopersllc/30min" target="_blank" class="btn btn-green" style="width:100%;display:block;text-align:center;text-decoration:none;">Book Consultation Now</a>
+                </div>
+                <div class="action-card">
+                    <div class="ac-icon">📞</div>
+                    <h3>Talk to a Specialist</h3>
+                    <p>Have questions? Our team can walk you through everything and help you decide the best approach for your project.</p>
+                    <button class="btn btn-blue" onclick="requestVapiCall()" style="width:100%">Request a Call Back</button>
+                </div>
+            </div>
+
+            <div class="vapi-banner">
+                <h3>📱 Check Your Phone</h3>
+                <p>We sent your estimate details via text and email. You'll also receive a call from our team to answer any questions.</p>
+            </div>
+
+            <p style="font-size:0.8em; color:#999; margin-top:20px; text-align:center;">
+                Marchese Concrete Couture | Veteran Owned & Operated | Northeast Ohio<br>
+                <a href="https://www.marchesesconcrete.com" style="color:var(--gold);">www.marchesesconcrete.com</a>
+            </p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+// ========== STATE ==========
+let D = { jobType: null, slabType: null, sqft: 0, workType: null, addons: new Set() };
+let currentStep = 1;
+const TOTAL_STEPS = 7;
+
+// ========== PRICING ==========
+const P = {
+    slab: { '4inch': 6.50, '5inch': 7.50, '6inch': 8.50 },
+    demo: 3.50,
+    stone: 1.75, rebar: 2.25, dual: 1.85, vapor: 0.50, decorative: 6.50,
+    cleanseal: 495, permits: 198, slope: 450, access: 772, winter: 875
+};
+
+// GHL Config (copy from waterproofing)
+const GHL_API = 'https://services.leadconnectorhq.com';
+const GHL_KEY = 'pit-31190290-b30e-4675-b3e6-37c44e2b7af4';
+const GHL_LOC = 'wIDxu1QK0bPNCWCgRuVD';
+
+// Discord webhooks
+const DISCORD_SIREN = 'https://discordapp.com/api/webhooks/1471966479414198302/p4urjp4GN8Fvtm7aEwTwwIAq6xGGNZVEPvgkAidoGIloCL2SUFQjCe-eYCQPD6SVXH--';
+const DISCORD_VICTORY = 'https://discordapp.com/api/webhooks/1471968463353286790/Z1vLYKToRBNz-WCzklumbpRRBURcIkB3VVGZsvf61LZzdxg7TjK1j6qq7I5QfrNdXnc5';
+
+const API_BASE = window.location.port === '8891' ? '' : 'http://localhost:8891';
+
+// ========== STEP 1: Job Type ==========
+function pickJob(step, type, el) {
+    D.jobType = type;
+    el.parentElement.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    // Auto-check vapor for garage/foundation
+    if (type === 'garage' || type === 'foundation') D.addons.add('vapor');
+    // Auto-check decorative addon for decorative job
+    if (type === 'decorative') D.addons.add('decorative');
+    setTimeout(() => goNext(step), 300);
+}
+
+// ========== STEP 2: Slab Thickness ==========
+function pickSlab(step, type, el) {
+    D.slabType = type;
+    el.parentElement.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    setTimeout(() => goNext(step), 300);
+}
+
+// ========== STEP 3: Sqft ==========
+let inputMode = 'direct';
+function setMode(mode) {
+    inputMode = mode;
+    document.getElementById('modeDirectBtn').classList.toggle('active', mode === 'direct');
+    document.getElementById('modeDimBtn').classList.toggle('active', mode === 'dimensions');
+    document.getElementById('directMode').style.display = mode === 'direct' ? 'block' : 'none';
+    document.getElementById('dimMode').style.display = mode === 'dimensions' ? 'block' : 'none';
+}
+function onSqftChange() {
+    D.sqft = parseInt(document.getElementById('directSqft').value) || 0;
+    updateSqftLive();
+}
+function onDimChange() {
+    const l = parseFloat(document.getElementById('dimLength').value) || 0;
+    const w = parseFloat(document.getElementById('dimWidth').value) || 0;
+    D.sqft = Math.round(l * w);
+    updateSqftLive();
+}
+function updateSqftLive() {
+    const el = document.getElementById('sqftLive');
+    const btn = document.getElementById('btn3');
+    if (D.sqft > 0) {
+        el.innerHTML = '<span class="highlight">' + D.sqft + ' sqft</span> selected';
+        btn.disabled = false;
+    } else {
+        el.textContent = '';
+        btn.disabled = true;
+    }
+}
+
+// ========== STEP 4: Work Type ==========
+function pickWork(step, type, el) {
+    D.workType = type;
+    el.parentElement.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    setTimeout(() => goNext(step), 300);
+}
+
+// ========== STEP 5: Add-Ons ==========
+function toggleAddon(el) {
+    const addon = el.dataset.addon;
+    el.classList.toggle('checked');
+    if (el.classList.contains('checked')) {
+        D.addons.add(addon);
+    } else {
+        D.addons.delete(addon);
+    }
+    // Decorative requires clean & seal
+    if (addon === 'decorative') {
+        const notice = document.getElementById('decNotice');
+        if (D.addons.has('decorative')) {
+            notice.style.display = 'block';
+            D.addons.add('cleanseal');
+            // Check the cleanseal checkbox visually
+            document.querySelectorAll('.check-item').forEach(i => {
+                if (i.dataset.addon === 'cleanseal') i.classList.add('checked');
+            });
+        } else {
+            notice.style.display = 'none';
+        }
+    }
+}
+
+// Sync addon checkboxes on step show (for auto-checked items)
+function syncAddonUI() {
+    document.querySelectorAll('.check-item').forEach(item => {
+        const addon = item.dataset.addon;
+        if (D.addons.has(addon)) item.classList.add('checked');
+        else item.classList.remove('checked');
+    });
+    if (D.addons.has('decorative')) document.getElementById('decNotice').style.display = 'block';
+}
+
+// ========== NAVIGATION ==========
+function goNext(fromStep) {
+    document.getElementById('step' + fromStep).classList.remove('active');
+    currentStep = fromStep + 1;
+    document.getElementById('step' + currentStep).classList.add('active');
+    if (currentStep === 5) syncAddonUI();
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function goBack(fromStep) {
+    document.getElementById('step' + fromStep).classList.remove('active');
+    currentStep = fromStep - 1;
+    document.getElementById('step' + currentStep).classList.add('active');
+    if (currentStep === 5) syncAddonUI();
+    updateProgress();
+}
+function updateProgress() {
+    const pct = Math.min((currentStep / TOTAL_STEPS) * 100, 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressLabel').textContent = 'Step ' + Math.min(currentStep, TOTAL_STEPS) + ' of ' + TOTAL_STEPS;
+}
+
+// ========== CALCULATE & SUBMIT ==========
+function calculateAndSubmit() {
+    const name = document.getElementById('leadName').value.trim();
+    const phone = document.getElementById('leadPhone').value.trim();
+    const email = document.getElementById('leadEmail').value.trim();
+    const address = document.getElementById('leadAddress').value.trim();
+    const notes = document.getElementById('leadNotes').value.trim();
+    const consentSms = document.getElementById('consentSms').checked;
+    const consentEmail = document.getElementById('consentEmail').checked;
+    const consentCall = document.getElementById('consentCall').checked;
+
+    if (!name || !phone || !email) { alert('Please fill in your name, phone, and email.'); return; }
+    if (!consentSms && !consentEmail && !consentCall) { alert('Please provide at least one consent option so we can contact you.'); return; }
+
+    D.name = name; D.phone = phone; D.email = email; D.address = address; D.notes = notes;
+    D.consentSms = consentSms; D.consentEmail = consentEmail; D.consentCall = consentCall;
+
+    // ---- CALCULATE ----
+    const sqft = D.sqft || 0;
+    const rate = P.slab[D.slabType] || 6.50;
+    let baseInstall = sqft * rate;
+
+    let demo = (D.workType === 'remove-replace') ? sqft * P.demo : 0;
+    let stone = D.addons.has('stone') ? sqft * P.stone : 0;
+    let rebar = D.addons.has('rebar') ? sqft * P.rebar : 0;
+    let dual = D.addons.has('dual') ? sqft * P.dual : 0;
+    let vapor = D.addons.has('vapor') ? sqft * P.vapor : 0;
+    let decorative = D.addons.has('decorative') ? sqft * P.decorative : 0;
+    let cleanseal = D.addons.has('cleanseal') ? P.cleanseal : 0;
+    let permits = D.addons.has('permits') ? P.permits : 0;
+    let slope = D.addons.has('slope') ? P.slope : 0;
+    let access = D.addons.has('access') ? P.access : 0;
+    let winter = D.addons.has('winter') ? P.winter : 0;
+
+    let total = baseInstall + demo + stone + rebar + dual + vapor + decorative + cleanseal + permits + slope + access + winter;
+
+    // No sales tax included in estimate
+
+    D.total = total;
+    D.estimateDisplay = '$' + Math.round(total).toLocaleString();
+
+    // ---- DISPLAY ----
+    document.getElementById('priceDisplay').textContent = D.estimateDisplay;
+
+    const jobNames = { driveway:'Driveway', patio:'Patio', garage:'Garage Floor', sidewalk:'Walkway', foundation:'Foundation', decorative:'Decorative/Stamped', repair:'Repair' };
+    const slabLabels = { '4inch':'4" slab @ $6.50/sqft', '5inch':'5" slab @ $7.50/sqft', '6inch':'6" slab @ $8.50/sqft' };
+
+    let html = '';
+    html += row('Service', jobNames[D.jobType] || D.jobType);
+    html += row('Slab', slabLabels[D.slabType] || D.slabType);
+    html += row('Area', sqft + ' square feet');
+    html += row('Base Install', fmt(baseInstall));
+    if (demo > 0) html += row('Demolition & Removal', fmt(demo));
+    if (stone > 0) html += row('Stone Base & Recompact', fmt(stone));
+    if (rebar > 0) html += row('Rebar (#4 Grid)', fmt(rebar));
+    if (dual > 0) html += row('Dual Reinforcement', fmt(dual));
+    if (vapor > 0) html += row('Vapor Barrier', fmt(vapor));
+    if (decorative > 0) html += row('Decorative Upcharge', fmt(decorative));
+    if (cleanseal > 0) html += row('Clean & Seal Program (Annual)', fmt(cleanseal));
+    if (permits > 0) html += row('Permits & Expenses', fmt(permits));
+    if (slope > 0) html += row('Slope / Grade Work', fmt(slope));
+    if (access > 0) html += row('Difficult Access', fmt(access));
+    if (winter > 0) html += row('Winter Protection', fmt(winter));
+    html += '<div class="row total"><span class="label">Total Estimate</span><span class="value">' + D.estimateDisplay + '</span></div>';
+    document.getElementById('breakdownArea').innerHTML = html;
+
+    // Show result
+    document.getElementById('step6').classList.remove('active');
+    currentStep = 7;
+    document.getElementById('step7').classList.add('active');
+    document.getElementById('progressWrap').style.display = 'none';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // SEND
+    sendToDiscord();
+    sendToGHL();
+}
+
+function row(label, value) {
+    return '<div class="row"><span class="label">' + label + '</span><span class="value">' + value + '</span></div>';
+}
+function fmt(n) { return '$' + Math.round(n).toLocaleString(); }
+
+// ========== INTEGRATIONS ==========
+function sendToDiscord() {
+    const consentList = [];
+    if (D.consentSms) consentList.push('SMS');
+    if (D.consentEmail) consentList.push('Email');
+    if (D.consentCall) consentList.push('Phone');
+
+    const payload = { embeds: [{ title: '🏗️ NEW CONCRETE LEAD', color: 13421568, fields: [
+        { name: 'Name', value: D.name, inline: true },
+        { name: 'Phone', value: D.phone, inline: true },
+        { name: 'Email', value: D.email, inline: true },
+        { name: 'Address', value: D.address || 'Not provided', inline: true },
+        { name: 'Estimate', value: D.estimateDisplay, inline: true },
+        { name: 'Job Type', value: D.jobType, inline: true },
+        { name: 'Sqft', value: D.sqft + ' sqft', inline: true },
+        { name: 'Slab', value: D.slabType, inline: true },
+        { name: 'Work Type', value: D.workType, inline: true },
+        { name: 'Add-Ons', value: [...D.addons].join(', ') || 'None' },
+        { name: 'Consent', value: consentList.join(', ') || 'None', inline: true },
+        { name: 'Notes', value: D.notes || 'None' }
+    ], footer: { text: 'Concrete Couture Estimator' }, timestamp: new Date().toISOString() }] };
+
+    fetch(DISCORD_SIREN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).catch(e => console.error(e));
+    fetch(DISCORD_VICTORY, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+        content: '🏗️ **NEW CONCRETE LEAD** | ' + D.name + ' | ' + D.phone + ' | ' + D.estimateDisplay + ' | ' + D.jobType
+    }) }).catch(e => console.error(e));
+}
+
+function sendToGHL() {
+    const dndSettings = {};
+    if (!D.consentSms) dndSettings.SMS = { status: 'active', message: 'No SMS consent', code: 'No consent' };
+    if (!D.consentEmail) dndSettings.Email = { status: 'active', message: 'No email consent', code: 'No consent' };
+    if (!D.consentCall) dndSettings.Call = { status: 'active', message: 'No call consent', code: 'No consent' };
+
+    const contactPayload = {
+        firstName: D.name.split(' ')[0],
+        lastName: D.name.split(' ').slice(1).join(' ') || '',
+        email: D.email, phone: D.phone, address1: D.address,
+        tags: ['concrete-estimator', 'concrete-lead', D.jobType],
+        source: 'Concrete Estimator',
+        locationId: GHL_LOC,
+        customField: {
+            service_type: D.jobType,
+            quote_amount: Math.round(D.total),
+            lead_source: 'Concrete Estimator',
+            message: 'Job: ' + D.jobType + ' | Sqft: ' + D.sqft + ' | Slab: ' + D.slabType + ' | Work: ' + D.workType + ' | Add-ons: ' + [...D.addons].join(', ') + ' | Notes: ' + (D.notes || 'None') + ' | Consent: SMS=' + D.consentSms + ' Email=' + D.consentEmail + ' Call=' + D.consentCall
+        }
+    };
+    if (Object.keys(dndSettings).length > 0) contactPayload.dndSettings = dndSettings;
+
+    fetch(GHL_API + '/contacts/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + GHL_KEY, 'Version': '2021-07-28' },
+        body: JSON.stringify(contactPayload)
+    }).then(r => r.json()).then(d => {
+        console.log('GHL contact created:', d);
+        // Send estimate via backend
+        fetch(API_BASE + '/api/send-estimate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                name: D.name, email: D.email, phone: D.phone,
+                address: D.address, notes: D.notes,
+                estimateDisplay: D.estimateDisplay, estimateTotal: Math.round(D.total),
+                jobType: D.jobType, slabType: D.slabType, sqft: D.sqft,
+                workType: D.workType, addons: [...D.addons],
+                ghlContactId: d.contact ? d.contact.id : null,
+                consentSms: D.consentSms, consentEmail: D.consentEmail
+            })
+        }).catch(e => console.error('Estimate send error:', e));
+    }).catch(e => console.error('GHL error:', e));
+}
+
+function requestVapiCall() {
+    if (!D.phone) { alert('No phone number on file.'); return; }
+    const btn = event.target;
+    btn.textContent = 'Calling you now...';
+    btn.disabled = true;
+    btn.style.opacity = '0.7';
+
+    fetch(API_BASE + '/api/vapi-call', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone: D.phone, name: D.name, estimate: D.estimateDisplay })
+    }).then(r => r.json()).then(d => {
+        if (d.success) {
+            btn.textContent = 'Call initiated! Check your phone.';
+            btn.style.background = 'linear-gradient(135deg, #16a34a, #22c55e)';
+        } else {
+            btn.textContent = 'We will call you within 24 hours';
+        }
+    }).catch(e => {
+        btn.textContent = 'We will call you within 24 hours';
+    });
+
+    fetch(DISCORD_SIREN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+        content: '📞 **VAPI CALL TRIGGERED** | ' + D.name + ' | ' + D.phone + ' | Estimate: ' + D.estimateDisplay
+    }) }).catch(e => console.error(e));
+}
+</script>
+
+</body>
+</html>
